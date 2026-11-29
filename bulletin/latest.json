@@ -1,5 +1,5 @@
 {
- "stamp": "ساعت ۰ به وقت تهران، دوشنبه ۹ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۱ به وقت تهران، دوشنبه ۹ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "هەنگاو: اعدام پنهانی ناصر جهانتیغ در زندان مرکزی زاهدان",
@@ -14,8 +14,12 @@
    "body": "سازمان نامبرده‌ی مدافع حقوق بشر گزارش داد که مراجع قضایی جمهوری اسلامی در شیروان، دانیال نیازی، از بازداشت‌شدگان اعتراضات، را به بیش از هشت سال زندان، ۷۴ ضربه شلاق و پرداخت جریمه محکوم کرده‌اند. هەنگاو همچنین از صدور حکم ۳۷ ماه زندان برای میلاد پورگی در دهدشت خبر داد. این دو حکم روز یکشنبه ۸ آذر گزارش شده است."
   },
   {
+   "title": "آسوشیتدپرس: ریال بار دیگر به پایین‌ترین ارزش خود رسید",
+   "body": "به گزارش آسوشیتدپرس، واحد پول ایران بار دیگر در برابر دلار به پایین‌ترین ارزش تاریخ خود سقوط کرد. این سقوط در حالی است که جنگ و محاصره‌ی دریایی آمریکا بر صادرات نفت ایران، اقتصاد کشور را فرسوده است."
+  },
+  {
    "title": "بازداشت امیر وقاری، کوشنده‌ی مدنی، در رشت",
-   "body": "به گزارش هەنگاو، مأموران اطلاعات سپاه پاسداران انقلاب اسلامی امیر وقاری، کوشنده‌ی مدنی، را در رشت بازداشت کرده‌اند. حامد نجفی نیز در شازند بازداشت شده است."
+   "body": "به گزارش هەنگاو، مأموران جمهوری اسلامی امیر وقاری، کوشنده‌ی مدنی، را در رشت بازداشت کرده‌اند. حامد نجفی نیز در شازند بازداشت شده است."
   },
   {
    "title": "بازداشت سه تن در مهاباد و بوکان برای گذراندن حکم زندان",
@@ -35,18 +39,61 @@
   }
  ],
  "sources": [
-  {"name": "هەنگاو (ناصر جهانتیغ)", "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18327"},
-  {"name": "هەنگاو (محمد مشهدی مقدم)", "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18324"},
-  {"name": "ABC News (تنگه‌ی هرمز)", "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"},
-  {"name": "هەنگاو (دانیال نیازی)", "url": "https://hengaw.org/en/content/news-sentences-2026-11-29-18322"},
-  {"name": "هەنگاو (میلاد پورگی)", "url": "https://hengaw.org/en/content/news-sentences-2026-11-29-18321"},
-  {"name": "هەنگاو (امیر وقاری)", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18323"},
-  {"name": "هەنگاو (حامد نجفی)", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18330"},
-  {"name": "هەنگاو (امید رش)", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18331"},
-  {"name": "هەنگاو (اوره شخصی)", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18329"},
-  {"name": "هەنگاو (پرویز بنگینی)", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18326"},
-  {"name": "هەنگاو (باران صادقی)", "url": "https://hengaw.org/en/content/news-children-2026-11-29-18325"},
-  {"name": "Anadolu via NewsNow (بوسنی)", "url": "https://www.newsnow.com/us/World/Middle+East/Iran"},
-  {"name": "CBS News / AP (پاکستان)", "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"}
+  {
+   "name": "هەنگاو (ناصر جهانتیغ)",
+   "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18327"
+  },
+  {
+   "name": "هەنگاو (محمد مشهدی مقدم)",
+   "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18324"
+  },
+  {
+   "name": "ABC News (تنگه‌ی هرمز)",
+   "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"
+  },
+  {
+   "name": "AP (ریال)",
+   "url": "https://wtop.com/national/2026/11/israel-shoots-and-kills-palestinian-man-in-the-occupied-west-bank-and-other-mideast-news"
+  },
+  {
+   "name": "هەنگاو (دانیال نیازی)",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-11-29-18322"
+  },
+  {
+   "name": "هەنگاو (میلاد پورگی)",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-11-29-18321"
+  },
+  {
+   "name": "هەنگاو (امیر وقاری)",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18323"
+  },
+  {
+   "name": "هەنگاو (حامد نجفی)",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18330"
+  },
+  {
+   "name": "هەنگاو (امید رش)",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18331"
+  },
+  {
+   "name": "هەنگاو (اوره شخصی)",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18329"
+  },
+  {
+   "name": "هەنگاو (پرویز بنگینی)",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18326"
+  },
+  {
+   "name": "هەنگاو (باران صادقی)",
+   "url": "https://hengaw.org/en/content/news-children-2026-11-29-18325"
+  },
+  {
+   "name": "Anadolu via NewsNow (بوسنی)",
+   "url": "https://www.newsnow.com/us/World/Middle+East/Iran"
+  },
+  {
+   "name": "CBS News / AP (پاکستان)",
+   "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"
+  }
  ]
 }
