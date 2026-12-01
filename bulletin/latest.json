@@ -3,7 +3,7 @@
  "items": [
   {
    "title": "فرماندهی مرکزی آمریکا: نابودی پهپاد دریایی سپاه پاسداران انقلاب اسلامی هنگام مین‌گذاری در تنگه‌ی هرمز",
-   "body": "فرماندهی مرکزی ارتش آمریکا اعلام کرد نیروهایش روز شنبه ۸ آذر یک شناور بدونِ سرنشین سپاه پاسداران انقلاب اسلامی را که می‌کوشید در تنگه‌ی هرمز مین دریایی کار بگذارد، نابود کردند. به گفته‌ی این فرماندهی، نیروهای آمریکایی دیدند که سپاه پاسداران انقلاب اسلامی این پهپاد دریایی را به آب انداخت و سپس یک هواپیمای نظامی آمریکا با یک جنگ‌افزار نقطه‌زن آن را از کار انداخت. فرماندهی مرکزی آمریکا گفت این کار برای پاسداری از کشتیرانی آزاد در تنگه‌ی هرمز و آبراه پارس انجام شد."
+   "body": "فرماندهی مرکزی ارتش آمریکا اعلام کرد نیروهایش روز شنبه ۸ آذر یک شناور بدونِ سرنشین سپاه پاسداران انقلاب اسلامی را که می‌کوشید در تنگه‌ی هرمز مین دریایی کار بگذارد، نابود کردند. به گفته‌ی این فرماندهی، نیروهای آمریکایی دیدند که سپاه پاسداران انقلاب اسلامی این پهپاد دریایی را به آب انداخت و سپس یک هواپیمای نظامی آمریکا با یک جنگ‌افزار نقطه‌زن آن را از کار انداخت."
   },
   {
    "title": "ریال در پایین‌ترین ارزش؛ خاموشی برق در تهران و هشدار قطع گاز در ۱۱ استان",
@@ -22,12 +22,32 @@
    "body": "به گزارش رویترز، اسپیس‌ایکس گزارشی را که گفته بود جمهوری اسلامی از استارلینک در حمله به نیروهای آمریکایی بهره گرفته، رد کرد؛ وزارت دفاع آمریکا هم گفت از چنین گزارشی آگاه نیست."
   }
  ],
- "say": {"هەنگاو": "هه‌نگاو", "محمد مشهدی‌مقدم": "محمدِ مشهدی‌مُقَدَّم", "امیر وقاری": "امیرِ وَقاری", "اسپیس‌ایکس": "اسپیس‌اِکس"},
+ "say": {
+  "هەنگاو": "هه‌نگاو",
+  "محمد مشهدی‌مقدم": "محمدِ مشهدی‌مُقَدَّم",
+  "امیر وقاری": "امیرِ وَقاری",
+  "اسپیس‌ایکس": "اسپیس‌اِکس"
+ },
  "sources": [
-  {"name": "CENTCOM", "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4660734/us-forces-destroy-irgc-sea-drone-to-disrupt-mine-laying-attempt-in-strait-of-ho/"},
-  {"name": "AP (Arab News)", "url": "https://www.arabnews.com/middle-east/war-weary-iranians-face-cuts-in-electricity-heating-gas-and-even-bread-3014547"},
-  {"name": "هەنگاو", "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18324"},
-  {"name": "هەنگاو", "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18323"},
-  {"name": "Reuters", "url": "https://www.yahoo.com/news/articles/iran-used-starlink-attacks-us-232701117.html"}
+  {
+   "name": "CENTCOM",
+   "url": "https://www.centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4660734/us-forces-destroy-irgc-sea-drone-to-disrupt-mine-laying-attempt-in-strait-of-ho/"
+  },
+  {
+   "name": "AP (Arab News)",
+   "url": "https://www.arabnews.com/middle-east/war-weary-iranians-face-cuts-in-electricity-heating-gas-and-even-bread-3014547"
+  },
+  {
+   "name": "هەنگاو",
+   "url": "https://hengaw.org/en/content/news-execution-2026-11-29-18324"
+  },
+  {
+   "name": "هەنگاو",
+   "url": "https://hengaw.org/en/content/news-detention-2026-11-29-18323"
+  },
+  {
+   "name": "Reuters",
+   "url": "https://www.yahoo.com/news/articles/iran-used-starlink-attacks-us-232701117.html"
+  }
  ]
 }
