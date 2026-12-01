@@ -113,6 +113,10 @@ def blur_faces(im):
         pass
     if not boxes:
         return im
+    big = [b for b in boxes if b[3] >= im.height * 0.14]
+    if len({(round(x / 40), round(y / 40)) for x, y, w, h in boxes}) <= 2 and big:
+        print("نگاره‌ی رویداد: چهره‌نگاره‌ی کسی که در خبر است (نه انبوه مردم)، بی‌تاری", flush=True)
+        return im                                     # چهره‌نگاره‌ی زندانی یا کوشنده که خود سازمان پخش کرده
     out = im.convert("RGB").copy()
     strong = out.filter(ImageFilter.GaussianBlur(max(8, out.width // 60)))
     mask = Image.new("L", out.size, 0)
@@ -171,7 +175,21 @@ def channel_candidates():
             if _age_h(p.get("time", "")) <= MAX_AGE_H]
 
 
-def pick(item, label=""):
+_CACHE, _USED = {}, set()
+
+
+def pick(item, label="", allow_map=True):
+    """نگاره‌ی یک خبر (همان خبر، همان نگاره؛ یک نگاره برای دو خبر به کار نمی‌رود)."""
+    key = item.get("title", "")
+    if key not in _CACHE:
+        _CACHE[key] = _pick(item, label)
+    pic, credit, ident = _CACHE[key]
+    if callable(pic) and not allow_map:
+        return None, ""
+    return pic, credit
+
+
+def _pick(item, label=""):
     from PIL import Image
     lead = item.get("title", "") + " " + item.get("body", "")[:400]
     lead_places = places_in(item.get("title", "") + " " + item.get("body", "")[:200])
@@ -180,14 +198,19 @@ def pick(item, label=""):
         sp, sw = _score(lead, lead_places, c["text"])
         s = sp * 6 + sw
         bare = not c["text"].strip() and _age_h(c["time"]) <= 12    # بی‌نوشته: تنها تا ۱۲ ساعت، برای خبر نخست همان هنگام
+        if c["path"] in _USED:
+            continue
         if (sp or sw >= 3 or bare) and (best is None or (s, c["time"]) > best[0]):
             best = ((s, c["time"]), c)
     if best:
         c = best[1]
         print("نگاره‌ی رویداد از ربات:", os.path.basename(c["path"]), flush=True)
-        return Image.open(c["path"]).convert("RGB"), ("عکس: " + c["source"]) if c["source"] else ""
+        _USED.add(c["path"])
+        return Image.open(c["path"]).convert("RGB"), (("عکس: " + c["source"]) if c["source"] else ""), c["path"]
     ranked = []
     for c in channel_candidates():                   # ۲. کانال‌های رویداد
+        if c.get("url") in _USED:
+            continue
         sp, sw = _score(lead, lead_places, c.get("text", ""))
         if (sp and sp * 6 + sw >= 9) or sw >= 9:
             ranked.append(((sp * 6 + sw, c.get("time", "")), c))
@@ -200,14 +223,15 @@ def pick(item, label=""):
             print("چهره‌یاب نیست؛ عکس کانال به کار نرفت", flush=True)
             break
         print("نگاره‌ی رویداد از", c["channel"], c["id"], flush=True)
-        return safe, "عکس: " + c.get("source", c["channel"])
+        _USED.add(c.get("url"))
+        return safe, "عکس: " + c.get("source", c["channel"]), c.get("url")
     if lead_places:                                   # ۳. نقشه‌ی جای رویداد
         name = lead_places[0]
         if not (name == "تهران" and label == "خبر نخست"):
             lon, lat, _ = geo()["places"].get(name) or next(v for k, v in geo()["places"].items() if _norm(k) == name)
             print("نقشه‌ی رویداد:", name, flush=True)
-            return (lambda w, h, col: draw_map(name, lon, lat, w, h, col)), ""
-    return None, ""
+            return (lambda w, h, col: draw_map(name, lon, lat, w, h, col)), "", "map:" + name
+    return None, "", ""
 
 
 # ---------- نقشه ----------

@@ -314,7 +314,7 @@ def topic(it):
     return None
 
 
-BAD_TAGS = ("green screen", "greenscreen", "chroma", "blue screen", "alpha channel", "overlay", "transition", "2d", "cartoon")
+BAD_TAGS = ("green screen", "greenscreen", "chroma", "blue screen", "alpha channel", "overlay", "transition", "2d", "cartoon", "alcatraz", "san francisco")
 
 
 def keyed(path):
@@ -611,6 +611,21 @@ def clip_depth(fg, voice, mood, png, seconds, out, video=False):
     except subprocess.CalledProcessError:
         print("نمای سه‌بعدی نشد؛ نمای ساده", flush=True)
         return False
+
+
+def fit_169(im):
+    """نگاره‌ی رویداد در قاب ۱۶:۹ بی‌کشیدگی: خود نگاره کامل در میان، پشتش همان نگاره بزرگ و تار و تیره."""
+    from PIL import ImageFilter, ImageEnhance
+    im = im.convert("RGB")
+    bg = im.resize((W, int(im.height * W / im.width)) if im.width / im.height < W / H else (int(im.width * H / im.height), H), Image.LANCZOS)
+    r = max(W / bg.width, H / bg.height)
+    bg = bg.resize((int(bg.width * r) + 1, int(bg.height * r) + 1), Image.LANCZOS)
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(28))).enhance(0.55)
+    r = min(W * 0.96 / im.width, H * 0.96 / im.height)
+    fg = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, int((H - fg.height) * 0.3)))
+    return bg
 
 
 def clip_presenter(photo, png, seconds, out):
@@ -1221,8 +1236,24 @@ def build():
             n, voice = key[1], key[2]
             photo = studio_photo(voice, sh.get("mood", "")) if on_cam else None   # خبر سوگ: گوینده‌ی جدی یا هیچ
             count = f"خبر {str(n + 1).translate(FA)} از {str(min(len(b['items']), 5)).translate(FA)}"
-            bv = broll(b["items"][n], n)
-            # گوینده خبر را آغاز می‌کند (گویا، اگر ساخته شده)، سپس فیلم نمادین یا قاب خبر
+            it_n = b["items"][n]
+            ev, ev_credit = (None, "")
+            if not PRINCE.search(it_n["title"]):            # نگاره‌ی خود رویداد (ربات یا کانال‌ها) بر فیلم نمادین برتری دارد
+                try:
+                    sys.path.insert(0, os.path.join(HERE, "tools"))
+                    import event_photo
+                    ev, ev_credit = event_photo.pick(it_n, accent_of(it_n)[0], allow_map=False)
+                except Exception as e:
+                    print("نگاره‌ی رویداد:", e, flush=True)
+            bv = None if ev else broll(it_n, n)
+            if not ev and not bv and not PRINCE.search(it_n["title"]):   # بی‌فیلم: نقشه‌ی جای رویداد
+                try:
+                    mp, _ = event_photo.pick(it_n, accent_of(it_n)[0])
+                    if callable(mp):
+                        ev, ev_credit = mp(W, H, accent_of(it_n)[1]), ""
+                except Exception:
+                    pass
+            # گوینده خبر را آغاز می‌کند (گویا، اگر ساخته شده)، سپس نگاره‌ی رویداد، فیلم نمادین یا قاب خبر
             on_cam = on_cam if photo else 0
             if on_cam:
                 lower_third(b, png, b["items"][n]["title"], count)
@@ -1230,7 +1261,13 @@ def build():
                 clips.append(out)
                 out, png = os.path.join(OUT, f"shot_{i:02d}b.mp4"), os.path.join(OUT, f"shot_{i:02d}b.png")
             rest = seconds - on_cam
-            if rest > 0.05:
+            if rest > 0.05 and ev is not None:              # نگاره‌ی رویداد با حرکت آرام، زیر نوشته‌ی خبر
+                evp = os.path.join(OUT, f"event_{n}.jpg")
+                fit_169(ev).save(evp, quality=92)
+                slide_story(b, n, png, over_video=True, credit=ev_credit or None)
+                clip_presenter(evp, png, rest, out)
+                print(f"shot {i}: نگاره‌ی رویداد", flush=True)
+            elif rest > 0.05:
                 if bv:
                     slide_story(b, n, png, over_video=True)
                     try:
