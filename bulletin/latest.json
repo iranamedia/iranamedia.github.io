@@ -11,7 +11,7 @@
   },
   {
    "title": "هەنگاو: حکم حبس ۳۸ ماه زندان برای وحید ویدافر به‌خاطر پسندیدن پستی از نتانیاهو",
-   "body": "سازمان مدافع حقوق بشر هەنگاو سه‌شنبه ۱۰ آذر گزارش داد مراجع قضایی جمهوری اسلامی وحید ویدافر را به حکم حبس ۳۸ ماه زندان محکوم کرده‌اند. به گزارش این سازمان، جرم او پسندیدن پستی از بنیامین نتانیاهو، نخست‌وزیر اسرائیل، در اینستاگرام بوده است. هەنگاو در روزهای گذشته ده‌ها مورد بازداشت و حکم زندان در پیوند با فعالیت در شبکه‌های اجتماعی و خیزش سراسری دی‌ماه ۲۵۸۴ را ثبت کرده است."
+   "body": "سازمان مدافع حقوق بشر هەنگاو سه‌شنبه ۱۰ آذر گزارش داد مراجع قضایی جمهوری اسلامی وحید ویدافر را به حکم حبس ۳۸ ماه زندان محکوم کرده‌اند. به گزارش این سازمان، جرم او پسندیدن پستی از بنیامین نتانیاهو، نخست‌وزیر اسرائیل، در اینستاگرام بوده است. مراجع قضایی جمهوری اسلامی در این روزها احکام زندان دیگری نیز برای فعالان صادر کرده‌اند، از جمله حکم حبس ۱۵ سال زندان و تبعید برای مهدی کریمی."
   },
   {
    "title": "بازداشت دست‌کم شش تن در شازند",
@@ -32,9 +32,21 @@
   "مریم پرنده": "مریمِ پَرَنده"
  },
  "sources": [
-  {"name": "Gulf News liveblog (AFP, Reuters): Trump, Houthi attacks, oil prices", "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-arabia-reports-houthi-drone-attack-on-gas-plant-as-oil-prices-edge-higher-1.500766886"},
-  {"name": "Hengaw: Vahid Vidafar sentenced to 38 months", "url": "https://hengaw.org/en/content/news-sentences-2026-12-01-18342"},
-  {"name": "Hengaw: six arrested in Shazand", "url": "https://hengaw.org/en/content/news-detention-2026-12-01-18341"},
-  {"name": "Hengaw: Maryam Parandeh imprisoned in Isfahan", "url": "https://hengaw.org/en/content/news-detention-2026-12-01-18343"}
+  {
+   "name": "Gulf News liveblog (AFP, Reuters): Trump, Houthi attacks, oil prices",
+   "url": "https://gulfnews.com/world/mena/middle-east-conflict-saudi-arabia-reports-houthi-drone-attack-on-gas-plant-as-oil-prices-edge-higher-1.500766886"
+  },
+  {
+   "name": "Hengaw: Vahid Vidafar sentenced to 38 months",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-01-18342"
+  },
+  {
+   "name": "Hengaw: six arrested in Shazand",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-01-18341"
+  },
+  {
+   "name": "Hengaw: Maryam Parandeh imprisoned in Isfahan",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-01-18343"
+  }
  ]
 }
