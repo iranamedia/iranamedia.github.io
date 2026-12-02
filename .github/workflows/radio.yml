@@ -198,6 +198,7 @@ jobs:
           sudo cp .tools/ff* /usr/local/bin/
           pip install -q --break-system-packages pillow numpy
           pip install -q --break-system-packages opencv-python-headless || echo "چهره‌یاب نصب نشد؛ عکس کانال‌ها به کار نمی‌رود"
+          pip install -q --break-system-packages cryptography || true
           if ! python3 -c "from PIL import features; assert features.check('raqm')" 2>/dev/null; then
             timeout 150 sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq || true
             timeout 150 sudo apt-get install -y -qq --no-install-recommends libraqm0 libfribidi0 libharfbuzz0b || true
@@ -216,6 +217,7 @@ jobs:
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # تنها برای گشودن کلید مهرشده‌ی DVIDS
           SAVE_DIR: _site
           TALK_DIR: _talk
         run: python3 tv.py --no-send

@@ -716,6 +716,11 @@ def thumb_picture(b, wide, shots, intro_len):
             sys.path.insert(0, os.path.join(HERE, "tools"))
             import event_photo
             pic, THUMB_CREDIT["text"] = event_photo.pick(it, accent_of(it)[0])
+            if pic is None or callable(pic):              # خبر نظامی: نگاره‌ی واقعی DVIDS بر نقشه برتری دارد
+                import dvids
+                im, cr = dvids.image(it)
+                if im is not None:
+                    pic, THUMB_CREDIT["text"] = im, cr
             return pic
         except Exception as e:
             print("نگاره‌ی رویداد:", e, flush=True)
@@ -1245,7 +1250,17 @@ def build():
                     ev, ev_credit = event_photo.pick(it_n, accent_of(it_n)[0], allow_map=False)
                 except Exception as e:
                     print("نگاره‌ی رویداد:", e, flush=True)
-            bv = None if ev else broll(it_n, n)
+            bv, bv_credit = None, ""
+            if not ev:                                     # خبر نظامی: فیلم یا نگاره‌ی واقعی DVIDS
+                try:
+                    import dvids
+                    bv, bv_credit = dvids.video(it_n, os.path.join(OUT, f"dvids_{n}.mp4"))
+                    if not bv:
+                        ev, ev_credit = dvids.image(it_n)
+                except Exception as e:
+                    print("DVIDS:", e, flush=True)
+            if not ev and not bv:
+                bv = broll(it_n, n)
             if not ev and not bv and not PRINCE.search(it_n["title"]):   # بی‌فیلم: نقشه‌ی جای رویداد
                 try:
                     mp, _ = event_photo.pick(it_n, accent_of(it_n)[0])
@@ -1269,7 +1284,7 @@ def build():
                 print(f"shot {i}: نگاره‌ی رویداد", flush=True)
             elif rest > 0.05:
                 if bv:
-                    slide_story(b, n, png, over_video=True)
+                    slide_story(b, n, png, over_video=True, credit=bv_credit or None)
                     try:
                         clip_over(bv, png, rest, out)
                     except subprocess.CalledProcessError:
