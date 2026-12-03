@@ -1,6 +1,10 @@
 {
- "stamp": "ساعت ۱ به وقت تهران، آدینه ۱۳ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۲ به وقت تهران، آدینه ۱۳ آذر سال ۲۵۸۵",
  "items": [
+  {
+   "title": "سپاه پاسداران انقلاب اسلامی: یک نفتکش در تنگه‌ی هرمز به مین برخورد کرد",
+   "body": "سپاه پاسداران انقلاب اسلامی به گزارش خبرگزاری فارس گفت یک نفتکش هنگام گذر از تنگه‌ی هرمز به مین برخورد کرده است. پیش‌تر سازمان عملیات تجارت دریایی بریتانیا از برخورد پرتابه‌ای ناشناس با یک نفتکش حامل گاز مایع در این تنگه خبر داده بود. بهای نفت در پی نگرانی بازارها از حمله به کشتی‌ها در آبراه پارس کاهش یافت. آمریکا هم‌زمان محاصره‌ی دریایی بندرهای ایران را ادامه می‌دهد."
+  },
   {
    "title": "هه‌نگاو: حکم اعدام برای دو جوان در اصفهان به اتهام آتش زدن ساختمان صداوسیما در خیزش دی‌ماه",
    "body": "به گزارش سازمان مدافع حقوق بشر هه‌نگاو، مراجع قضایی جمهوری اسلامی در اصفهان محمد توکلی ۲۳ ساله و امیرمحمد زمانی ۱۸ ساله را به اتهام «مشارکت در آتش زدن ساختمان صداوسیمای اصفهان» در خیزش سراسری دی‌ماه ۲۵۸۴ به اعدام محکوم کرده‌اند. این دو تن در زندان دستگرد اصفهان در حبس هستند. هه‌نگاو می‌گوید امیرمحمد زمانی هنگام بازداشت ۱۷ ساله بوده و بر پایه‌ی قانون بین‌المللی کودک‌مجرم به شمار می‌آید. این سازمان از شکنجه و گرفتن اعتراف اجباری از این دو تن نیز خبر داده است."
@@ -8,10 +12,6 @@
   {
    "title": "هه‌نگاو: بازداشت دست‌کم ۱۸۳ تن و اعدام دست‌کم ۶۶ تن در یک ماه",
    "body": "سازمان نامبرده‌ی مدافع حقوق بشر در گزارش ماهانه‌ی خود که پنجشنبه ۱۲ آذر منتشر شد، می‌گوید از ۱۰ آبان تا ۹ آذر دست‌کم ۱۸۳ تن در سراسر ایران بازداشت شده‌اند که هویت همه‌ی آنان روشن است. در میان بازداشت‌شدگان دست‌کم ۱۸ زن، ۳ کودک، ۳ روزنامه‌نگار و عکاس و ۱۵ بهایی هستند. بیشترین بازداشت‌ها در استان ایلام با ۴۲ تن، آذربایجان غربی با ۳۸ تن و خوزستان با ۳۵ تن بوده است. این سازمان مدافع حقوق بشر پیش‌تر گزارش داده بود جمهوری اسلامی در همین بازه دست‌کم ۶۶ تن را اعدام کرده است."
-  },
-  {
-   "title": "سپاه پاسداران انقلاب اسلامی: یک نفتکش در تنگه‌ی هرمز به مین برخورد کرد",
-   "body": "سپاه پاسداران انقلاب اسلامی به گزارش خبرگزاری فارس گفت یک نفتکش هنگام گذر از تنگه‌ی هرمز به مین برخورد کرده است. پیش‌تر سازمان عملیات تجارت دریایی بریتانیا از برخورد پرتابه‌ای ناشناس با یک نفتکش حامل گاز مایع در این تنگه خبر داده بود. بهای نفت در پی نگرانی بازارها از حمله به کشتی‌ها در آبراه پارس کاهش یافت. آمریکا هم‌زمان محاصره‌ی دریایی بندرهای ایران را ادامه می‌دهد."
   },
   {
    "title": "هه‌نگاو: حکم ۱۷ سال زندان برای دو برادر به خاطر خیزش دی‌ماه",
@@ -32,11 +32,29 @@
   "پزشکیان": "پِزِشکیان"
  },
  "sources": [
-  {"name": "Hengaw: death sentences, Isfahan", "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"},
-  {"name": "Hengaw: November 2026 arrests report", "url": "https://hengaw.org/en/content/report-general-2026-12-03-18362"},
-  {"name": "Hengaw: November 2026 executions report", "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"},
-  {"name": "Hengaw: Sohrabi brothers sentenced", "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18357"},
-  {"name": "IRGC via Fars; oil prices (Khaleej Times live updates, Dec 3)", "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-3-2026"},
-  {"name": "Pakistan Foreign Office (via CBS News live updates)", "url": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"}
+  {
+   "name": "Hengaw: death sentences, Isfahan",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"
+  },
+  {
+   "name": "Hengaw: November 2026 arrests report",
+   "url": "https://hengaw.org/en/content/report-general-2026-12-03-18362"
+  },
+  {
+   "name": "Hengaw: November 2026 executions report",
+   "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"
+  },
+  {
+   "name": "Hengaw: Sohrabi brothers sentenced",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18357"
+  },
+  {
+   "name": "IRGC via Fars; oil prices (Khaleej Times live updates, Dec 3)",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-3-2026"
+  },
+  {
+   "name": "Pakistan Foreign Office (via CBS News live updates)",
+   "url": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
+  }
  ]
 }
