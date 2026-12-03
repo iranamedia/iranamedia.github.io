@@ -297,7 +297,7 @@ TOPICS = [
     (("پالایشگاه", "نفت", "بنزین", "سوخت"), "oil refinery", ("refinery", "oil", "petroleum", "industry", "pipeline")),
     (("هسته‌ای", "اتمی", "اورانیوم", "غنی‌سازی", "نیروگاه"), "nuclear power plant", ("nuclear", "reactor", "power plant", "cooling tower")),
     (("دادگاه", "حکم", "محکوم", "قوه قضاییه", "مراجع قضایی"), "judge gavel court", ("gavel", "court", "judge", "law", "justice")),
-    (("زندان", "حبس", "بازداشت", "دستگیر"), "prison bars", ("prison", "jail", "bars", "handcuffs", "cell")),
+    (("زندان", "حبس", "بازداشت", "دستگیر"), "prison bars", ("prison", "jail", "handcuffs", "prisoner", "incarceration")),
     (("ریال", "تورم", "بورس", "دلار", "اقتصاد", "گرانی"), "stock market money", ("stock", "market", "money", "currency", "finance", "economy")),
 ]
 _used = set()
@@ -359,8 +359,11 @@ def pixabay(q, n, tags=()):
     for v in hits:
         if ("pb", v["id"]) in _used or v.get("duration", 0) < 5:
             continue
-        if tags and not any(t in v.get("tags", "").lower() for t in tags):
-            continue                                  # برچسب‌ها با موضوع نمی‌خواند
+        vt = {w for w in re.findall(r"[a-z]+", v.get("tags", "").lower())}
+        if tags and not any(set(t.split()) <= vt for t in tags):
+            continue                                  # برچسب‌ها با موضوع نمی‌خواند (واژه‌ی کامل، نه پاره‌ای از «gold bars»)
+        if q != "stock market money" and vt & {"gold", "jewelry", "jewellery", "money", "coins", "bitcoin"}:
+            continue                                  # زر و پول تنها برای خبر اقتصادی
         if any(t in v.get("tags", "").lower() for t in BAD_TAGS):
             continue                                  # پرده‌ی سبز، کارتون، جلوه‌ی ویرایش
         files = [f for f in v.get("videos", {}).values() if f.get("url") and 1280 <= (f.get("width") or 0) <= 1920
