@@ -1,0 +1,30 @@
+name: آزمون کلید DVIDS (مهرشده)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q cryptography
+      - run: |
+          OK=""
+          for f in dvids_a dvids_b; do
+            [ -f assets/private/$f.seal ] || continue
+            python3 tools/seal.py open assets/private/$f.seal "$RUNNER_TEMP/k"; K=$(cat "$RUNNER_TEMP/k"); echo "::add-mask::$K"
+            code=$(curl -s -o "$RUNNER_TEMP/r.json" -w '%{http_code}' "https://api.dvidshub.net/search?api_key=$K&q=Strait%20of%20Hormuz&type=video&cocom=USCENTCOM&max_results=3&sort=date&sortdir=desc")
+            echo "$f: $code"
+            if [ "$code" = 200 ] && [ -z "$OK" ]; then OK=$f
+              python3 -c "import json,os;r=json.load(open(os.environ['RUNNER_TEMP']+'/r.json'));[print(' -',x.get('id'),x.get('date','')[:10],x.get('title','')[:90],'| hls' if x.get('hls_url') else '') for x in r.get('results',[])]"
+            fi
+          done
+          [ -n "$OK" ] || exit 1
+          git mv assets/private/$OK.seal assets/private/dvids.seal
+          for f in dvids_a dvids_b; do [ -f assets/private/$f.seal ] && git rm -q assets/private/$f.seal; done
+          git -c user.name=irana-bot -c user.email=bot@iranamedia.github.io commit -qm "کلید DVIDS (مهرشده) [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
