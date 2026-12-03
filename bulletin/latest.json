@@ -1,9 +1,9 @@
 {
- "stamp": "ساعت ۱۴ به وقت تهران، پنجشنبه ۱۲ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۱۵ به وقت تهران، پنجشنبه ۱۲ آذر سال ۲۵۸۵",
  "items": [
   {
-   "title": "نشست سران سازمان همکاری اقتصادی (اکو) در تهران آغاز شد",
-   "body": "هجدهمین نشست سران سازمان همکاری اقتصادی (اکو) پنجشنبه و آدینه ۱۲ و ۱۳ آذر در تهران برگزار می‌شود؛ نخستین بار پس از ۱۷ سال که تهران میزبان این نشست است. شهباز شریف، نخست‌وزیر پاکستان، پس از گفت‌وگو با ولادیمیر پوتین در مسکو، با اسحاق دار، وزیر امور خارجه‌ی پاکستان، به تهران می‌رود و با مسعود پزشکیان، رئیس‌جمهور جمهوری اسلامی، دیدار می‌کند. ده کشور عضو قرار است «بیانیه‌ی تهران» و نقشه‌ی راه ده‌ساله‌ی اکو را بپذیرند. عباس عراقچی، وزیر امور خارجه‌ی جمهوری اسلامی، گفت برگزاری این نشست با وجود جنگ، محاصره‌ی دریایی و تحریم‌ها نشان می‌دهد همسایگان تهران را شریکی ناگزیر می‌دانند."
+   "title": "نشست سران اکو در تهران؛ شهباز شریف بر گسترش پیوندهای ترابری منطقه پای فشرد",
+   "body": "هجدهمین نشست سران سازمان همکاری اقتصادی (اکو) پنجشنبه ۱۲ آذر در تهران آغاز شد و تا آدینه ۱۳ آذر ادامه دارد؛ نخستین بار پس از ۱۷ سال که تهران میزبان این نشست است. شهباز شریف، نخست‌وزیر پاکستان، که پس از سفر به مسکو با اسحاق دار، وزیر امور خارجه‌ی پاکستان، به تهران رفته، در این نشست خواستار گسترش راه‌های ترابری و پیوندهای ارتباطی میان کشورهای عضو شد. مسعود پزشکیان، رئیس‌جمهور جمهوری اسلامی، میزبان سران است و ده کشور عضو قرار است «بیانیه‌ی تهران» و نقشه‌ی راه ده‌ساله‌ی اکو را بپذیرند. عباس عراقچی، وزیر امور خارجه‌ی جمهوری اسلامی، گفته بود برگزاری این نشست با وجود جنگ، محاصره‌ی دریایی و تحریم‌ها نشان می‌دهد همسایگان تهران را شریکی ناگزیر می‌دانند."
   },
   {
    "title": "هه‌نگاو: حکم ۱۷ سال زندان برای دو برادر بازداشت‌شده در خیزش دی‌ماه ۲۵۸۴",
@@ -50,13 +50,45 @@
   "هه‌نگاو": "هه‌نگاو"
  },
  "sources": [
-  {"name": "Dawn: Shehbaz to reach Iran as ECO summit opens (Dec 3 2026)", "url": "https://www.dawn.com/news/2048665/shehbaz-to-reach-iran-as-eco-summit-opens"},
-  {"name": "Hengaw: Ali and Faramarz Sohrabi sentenced", "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18357"},
-  {"name": "Hengaw: Golzarin Nemati shot dead in Khorramabad", "url": "https://hengaw.org/en/content/news-state_killing-2026-12-02-18353"},
-  {"name": "Hengaw: kolbar wounded in Baneh", "url": "https://hengaw.org/en/content/news-kolbars-2026-12-02-18351"},
-  {"name": "Hengaw: Saman Fadaei and Tabasom Haj Abdollah detention", "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18354"},
-  {"name": "Hengaw: Mohammad Ramezani arrested in Mahabad", "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18352"},
-  {"name": "Hengaw: Amir Maskani arrested in Sabzevar", "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18350"},
-  {"name": "Hengaw: November 2026 executions report", "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"}
+  {
+   "name": "Dawn: Shehbaz to reach Iran as ECO summit opens (Dec 3 2026)",
+   "url": "https://www.dawn.com/news/2048665/shehbaz-to-reach-iran-as-eco-summit-opens"
+  },
+  {
+   "name": "Particle: Shehbaz Sharif Leads Pakistan Push for Connectivity at ECO Summit in Tehran",
+   "url": "https://particle.news/story/shehbaz-sharif-leads-pakistan-push-for-connectivity-at-eco-summit-in-tehran"
+  },
+  {
+   "name": "The Nation: PM Shehbaz to represent Pakistan at 18th ECO Summit in Tehran today",
+   "url": "https://www.nation.com.pk/03-Dec-2026/pm-shehbaz-represent-pakistan-18th-eco-summit-tehran-today"
+  },
+  {
+   "name": "Hengaw: Ali and Faramarz Sohrabi sentenced",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18357"
+  },
+  {
+   "name": "Hengaw: Golzarin Nemati shot dead in Khorramabad",
+   "url": "https://hengaw.org/en/content/news-state_killing-2026-12-02-18353"
+  },
+  {
+   "name": "Hengaw: kolbar wounded in Baneh",
+   "url": "https://hengaw.org/en/content/news-kolbars-2026-12-02-18351"
+  },
+  {
+   "name": "Hengaw: Saman Fadaei and Tabasom Haj Abdollah detention",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18354"
+  },
+  {
+   "name": "Hengaw: Mohammad Ramezani arrested in Mahabad",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18352"
+  },
+  {
+   "name": "Hengaw: Amir Maskani arrested in Sabzevar",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-02-18350"
+  },
+  {
+   "name": "Hengaw: November 2026 executions report",
+   "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"
+  }
  ]
 }
