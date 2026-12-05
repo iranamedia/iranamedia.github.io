@@ -21,7 +21,8 @@ QUERIES = [  # (واژه‌ی فارسی، جست‌وجوی انگلیسی)
     (r"هرمز|تنگه|آبراه[\s‌]*پارس|شناور|ناو", "Strait of Hormuz"),
 ]
 PEOPLE = re.compile(r"\b(?:secretary|gen\.|adm\.|admiral|president|minister|visits?|meets|speaks|ceremony|change of command|"
-                    r"awards?|promotion|retire(?:ment)?|portrait|interview|town hall|press conference|briefing)\b", re.I)
+                    r"awards?|promotion|retire(?:ment)?|portrait|interview|town hall|press conference|briefing|social media|recap|highlights?|music|"
+                    r"holiday|birthday|christmas|thanksgiving|sports?|football|band)\b", re.I)
 
 
 def key():
@@ -68,6 +69,7 @@ def search(q, kind, k):
             continue
         ok = [x for x in res if x.get("id") not in seen and not PEOPLE.search(x.get("title", ""))]
         print(f"DVIDS جست‌وجو '{qq}' ({kind}): {len(res)} یافته، {len(ok)} بی‌چهره‌ی سرشناس", flush=True)
+        ok.sort(key=lambda x: x.get("category") != "B-Roll")          # نماهای خام (B-Roll) نخست، بی‌آوا و نوشته
         for x in ok:
             seen.add(x.get("id")); out.append(x)
         if len(out) >= 5:
