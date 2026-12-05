@@ -1,0 +1,23 @@
+name: آزمون DVIDS در سیما
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q --break-system-packages pillow numpy cryptography || true
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import sys; sys.path.insert(0, 'tools')
+          import dvids
+          it = {"title": "سپاه پاسداران انقلاب اسلامی: سه نفتکش در تنگه‌ی هرمز به مین برخوردند"}
+          print("key:", bool(dvids.key()))
+          print(dvids.video(it, "/tmp/d.mp4"))
+          im, c = dvids.image(it); print(im.size if im else None, c)
+          PY

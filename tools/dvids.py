@@ -30,13 +30,17 @@ def key():
     if os.path.exists(SEAL) and os.environ.get("ELEVENLABS_API_KEY"):
         try:
             out = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "dvids.key")
-            subprocess.run([sys.executable, os.path.join(HERE, "tools", "seal.py"), "open", SEAL, out], check=True,
-                           capture_output=True)
+            r = subprocess.run([sys.executable, os.path.join(HERE, "tools", "seal.py"), "open", SEAL, out], capture_output=True, text=True)
+            if r.returncode:
+                print("DVIDS: کلید گشوده نشد:", (r.stderr or "")[-300:], flush=True)
+                return ""
             k = open(out).read().strip()
             os.remove(out)
             return k
-        except Exception:
+        except Exception as e:
+            print("DVIDS: کلید:", e, flush=True)
             return ""
+    print("DVIDS: کلید نیست", "(seal)" if os.path.exists(SEAL) else "", "(env)" if os.environ.get("ELEVENLABS_API_KEY") else "", flush=True)
     return ""
 
 
