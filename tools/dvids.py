@@ -57,7 +57,7 @@ def search(q, kind, k):
     """نخست جست‌وجوی ویژه‌ی خبر، سپس گسترده‌تر (هرمز، آبراه پارس) و بازه‌ی زمانی بلندتر."""
     seen, out = set(), []
     for qq, days in ((q, 60), ("Strait of Hormuz", 90), ("Arabian Gulf", 120)):
-        since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+        since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%dT00:00:00Z")
         params = {"api_key": k, "q": qq, "type": kind, "cocom": "USCENTCOM", "from_date": since, "sort": "date",
                   "sortdir": "desc", "max_results": "30", "thumb_width": "1920"}
         url = "https://api.dvidshub.net/search?" + urllib.parse.urlencode(params)
