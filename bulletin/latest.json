@@ -1,5 +1,5 @@
 {
- "stamp": "ساعت ۱۶ به وقت تهران، شنبه ۱۴ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۱۷ به وقت تهران، شنبه ۱۴ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "هه‌نگاو: جمهوری اسلامی هفت زندانی را در پنج زندان اعدام کرد",
@@ -18,11 +18,28 @@
    "body": "به گزارش سازمان عملیات تجارت دریایی بریتانیا، امروز یک پرتابه‌ی ناشناس به نفتکشی در خاور فجیره و پرتابه‌ی دیگری به نفتکشی لنگرانداخته در خاور دبا در امارات برخورد کرد؛ آتش‌سوزی نخستین نفتکش خاموش شده است."
   }
  ],
- "say": {"هه‌نگاو": "هه‌نگاو", "توکلی": "تَوَکُّلی", "فجیره": "فُجَیره", "دبا": "دِبا"},
+ "say": {
+  "هه‌نگاو": "هه‌نگاو",
+  "توکلی": "تَوَکُّلی",
+  "فجیره": "فُجَیره",
+  "دبا": "دِبا"
+ },
  "sources": [
-  {"name": "Hengaw: Iran carries out seven executions in five prisons", "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"},
-  {"name": "Hengaw: Iran sentences Mohammad Tavakoli and Amirmohammad Zamani to death over January protests", "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"},
-  {"name": "Hengaw: 106 death sentences against January protest detainees, 35 already executed", "url": "https://hengaw.org/en/content/article-43187"},
-  {"name": "Jerusalem Post (UKMTO): Tankers off UAE coast hit by unidentified projectiles", "url": "https://www.jpost.com/middle-east/article-917176"}
+  {
+   "name": "Hengaw: Iran carries out seven executions in five prisons",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"
+  },
+  {
+   "name": "Hengaw: Iran sentences Mohammad Tavakoli and Amirmohammad Zamani to death over January protests",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"
+  },
+  {
+   "name": "Hengaw: 106 death sentences against January protest detainees, 35 already executed",
+   "url": "https://hengaw.org/en/content/article-43187"
+  },
+  {
+   "name": "Jerusalem Post (UKMTO): Tankers off UAE coast hit by unidentified projectiles",
+   "url": "https://www.jpost.com/middle-east/article-917176"
+  }
  ]
 }
