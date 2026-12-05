@@ -7,11 +7,11 @@
   },
   {
    "title": "هه‌نگاو: اجرای هفت حکم اعدام در پنج زندان",
-   "body": "سازمان مدافع حقوق بشر هه‌نگاو گزارش داد جمهوری اسلامی هفت زندانی را در پنج زندان اعدام کرده است. این سازمان پیش‌تر نیز از روند پرشتاب اعدام‌ها در زندان‌های کشور گزارش داده بود و می‌گوید بسیاری از این اعدام‌ها از سوی رسانه‌های حکومتی اعلام نمی‌شود."
+   "body": "سازمان مدافع حقوق بشر هه‌نگاو گزارش داد جمهوری اسلامی هفت زندانی را در پنج زندان اعدام کرده است. این اعدام‌ها یک روز پس از آن گزارش شد که هه‌نگاو از حکم اعدام برای دو تن از بازداشت‌شدگان خیزش دی‌ماه خبر داد."
   },
   {
    "title": "حکم اعدام برای محمد توکلی و امیرمحمد زمانی، از بازداشت‌شدگان خیزش دی‌ماه",
-   "body": "این سازمان مدافع حقوق بشر همچنین گزارش می‌دهد مراجع قضایی جمهوری اسلامی محمد توکلی و امیرمحمد زمانی را در پیوند با خیزش سراسری دی‌ماه ۲۵۸۴ به اعدام محکوم کرده‌اند. با این احکام، شمار بازداشت‌شدگان خیزش دی‌ماه که با خطر اعدام روبه‌رو هستند باز هم افزایش یافته است."
+   "body": "این سازمان مدافع حقوق بشر همچنین گزارش می‌دهد مراجع قضایی جمهوری اسلامی محمد توکلی و امیرمحمد زمانی را در پیوند با خیزش سراسری دی‌ماه ۲۵۸۴ به اعدام محکوم کرده‌اند. پیش‌تر نیز مراجع قضایی جمهوری اسلامی در مشهد بهروز غلامی، از بازداشت‌شدگان همین خیزش، را به اعدام محکوم کرده بودند."
   },
   {
    "title": "هه‌نگاو: دست‌کم ۶۶ اعدام از ۱۰ آبان تا ۹ آذر",
@@ -29,10 +29,25 @@
   "مهدی کریمی": "مهدیِ کریمی"
  },
  "sources": [
-  {"name": "AP via Daily Herald: Iran says 3 tankers struck mines in Strait of Hormuz", "url": "https://www.dailyherald.com/2026/12/04/iran-tankers-mines-strait-of-hormuz-mideast-news/"},
-  {"name": "Hengaw: Iran carries out seven executions in five prisons", "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"},
-  {"name": "Hengaw: Mohammad Tavakoli and Amirmohammad Zamani sentenced to death", "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"},
-  {"name": "Hengaw: at least 66 executions in November 2026", "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"},
-  {"name": "Hengaw: Mehdi Karimi sentenced to 15 years and exile", "url": "https://hengaw.org/en/content/news-sentences-2026-11-30-18337"}
+  {
+   "name": "AP via Daily Herald: Iran says 3 tankers struck mines in Strait of Hormuz",
+   "url": "https://www.dailyherald.com/2026/12/04/iran-tankers-mines-strait-of-hormuz-mideast-news/"
+  },
+  {
+   "name": "Hengaw: Iran carries out seven executions in five prisons",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"
+  },
+  {
+   "name": "Hengaw: Mohammad Tavakoli and Amirmohammad Zamani sentenced to death",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-03-18361"
+  },
+  {
+   "name": "Hengaw: at least 66 executions in November 2026",
+   "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"
+  },
+  {
+   "name": "Hengaw: Mehdi Karimi sentenced to 15 years and exile",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-11-30-18337"
+  }
  ]
 }
