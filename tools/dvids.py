@@ -56,9 +56,8 @@ def query_for(item):
 def search(q, kind, k):
     """نخست جست‌وجوی ویژه‌ی خبر، سپس گسترده‌تر (هرمز، آبراه پارس) و بازه‌ی زمانی بلندتر."""
     seen, out = set(), []
-    for qq, days in ((q, 60), ("Strait of Hormuz", 90), ("Arabian Gulf", 120)):
-        since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%dT00:00:00Z")
-        params = {"api_key": k, "q": qq, "type": kind, "cocom": "USCENTCOM", "from_date": since, "sort": "date",
+    for qq in dict.fromkeys((q, "Strait of Hormuz", "Arabian Gulf", "Gulf of Oman", "5th Fleet")):
+        params = {"api_key": k, "q": qq, "type": kind, "cocom": "USCENTCOM", "sort": "date",       # تازه‌ترین نخست
                   "sortdir": "desc", "max_results": "30", "thumb_width": "1920"}
         url = "https://api.dvidshub.net/search?" + urllib.parse.urlencode(params)
         try:
@@ -68,7 +67,7 @@ def search(q, kind, k):
             print(f"DVIDS جست‌وجو '{qq}':", e, flush=True)
             continue
         ok = [x for x in res if x.get("id") not in seen and not PEOPLE.search(x.get("title", ""))]
-        print(f"DVIDS جست‌وجو '{qq}' ({kind}، {days} روز): {len(res)} یافته، {len(ok)} بی‌چهره‌ی سرشناس", flush=True)
+        print(f"DVIDS جست‌وجو '{qq}' ({kind}): {len(res)} یافته، {len(ok)} بی‌چهره‌ی سرشناس", flush=True)
         for x in ok:
             seen.add(x.get("id")); out.append(x)
         if len(out) >= 5:
