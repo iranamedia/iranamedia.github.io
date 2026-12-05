@@ -20,8 +20,8 @@ QUERIES = [  # (واژه‌ی فارسی، جست‌وجوی انگلیسی)
     (r"دریای[\s‌]*سرخ|حوثی", "Red Sea"),
     (r"هرمز|تنگه|آبراه[\s‌]*پارس|شناور|ناو", "Strait of Hormuz"),
 ]
-PEOPLE = re.compile(r"secretary|general|gen\.|adm\.|admiral|president|minister|visit|meets|speaks|ceremony|change of command|"
-                    r"award|promotion|retire|portrait|interview|town hall|press", re.I)
+PEOPLE = re.compile(r"\b(?:secretary|gen\.|adm\.|admiral|president|minister|visits?|meets|speaks|ceremony|change of command|"
+                    r"awards?|promotion|retire(?:ment)?|portrait|interview|town hall|press conference|briefing)\b", re.I)
 
 
 def key():
@@ -54,15 +54,26 @@ def query_for(item):
 
 
 def search(q, kind, k):
-    since = (datetime.datetime.utcnow() - datetime.timedelta(days=45)).strftime("%Y-%m-%dT00:00:00Z")
-    params = {"api_key": k, "q": q, "type": kind, "cocom": "USCENTCOM", "from_date": since, "sort": "date",
-              "sortdir": "desc", "max_results": "20", "thumb_width": "1920"}
-    if kind == "video":
-        params["hd"] = "1"
-    url = "https://api.dvidshub.net/search?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "IranaMedia/1.0"}), timeout=30) as r:
-        res = json.load(r).get("results", [])
-    return [x for x in res if not PEOPLE.search(x.get("title", "") + " " + x.get("short_description", ""))]
+    """نخست جست‌وجوی ویژه‌ی خبر، سپس گسترده‌تر (هرمز، آبراه پارس) و بازه‌ی زمانی بلندتر."""
+    seen, out = set(), []
+    for qq, days in ((q, 60), ("Strait of Hormuz", 90), ("Arabian Gulf", 120)):
+        since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+        params = {"api_key": k, "q": qq, "type": kind, "cocom": "USCENTCOM", "from_date": since, "sort": "date",
+                  "sortdir": "desc", "max_results": "30", "thumb_width": "1920"}
+        url = "https://api.dvidshub.net/search?" + urllib.parse.urlencode(params)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "IranaMedia/1.0"}), timeout=30) as r:
+                res = json.load(r).get("results", [])
+        except Exception as e:
+            print(f"DVIDS جست‌وجو '{qq}':", e, flush=True)
+            continue
+        ok = [x for x in res if x.get("id") not in seen and not PEOPLE.search(x.get("title", ""))]
+        print(f"DVIDS جست‌وجو '{qq}' ({kind}، {days} روز): {len(res)} یافته، {len(ok)} بی‌چهره‌ی سرشناس", flush=True)
+        for x in ok:
+            seen.add(x.get("id")); out.append(x)
+        if len(out) >= 5:
+            break
+    return out
 
 
 _USED = set()
