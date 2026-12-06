@@ -9,6 +9,8 @@ import tv  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
 URL = "https://iranamedia.github.io/irana.apk"
+MUSIC = os.environ.get("AD_MUSIC", "1") != "0"     # زیرآهنگ زیر گفتار
+LEAD, TAIL = 1.8, 2.2                               # آهنگ پیش از گفتار و پس از آن
 SHORT_URL = "iranamedia.github.io/irana.apk"
 VOICES = {"matilda": "XrExE9yKIg1WjnnlVkGX", "sarah": "EXAVITQu4vr4xnSDxMaL"}   # در دسترس این حساب (آزموده)
 SCRIPT = [
@@ -226,9 +228,23 @@ def build(out, voice_name, voice_id):
         auds.append(w); durs.append(dur(w))
     lst = os.path.join(work, "a.txt")
     open(lst, "w").write("".join(f"file '{a}'\n" for a in auds))
-    audio = os.path.join(work, "voice.wav")
+    voice = os.path.join(work, "voice.wav")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
-                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", audio], check=True)
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", voice], check=True)
+    audio = os.path.join(work, "mix.wav")
+    bed = os.path.join(HERE, "assets", "bed.mp3")          # زیرآهنگ ایرانا (همان آهنگ سرآغاز رادیو)
+    if MUSIC and os.path.exists(bed):
+        total = LEAD + dur(voice) + TAIL
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-stream_loop", "-1", "-i", bed, "-filter_complex",
+                        f"[0:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}:all=1,apad,asplit=2[v][sc];"
+                        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.5[m];"
+                        f"[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=60:release=700[duck];"
+                        f"[v][duck]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},"
+                        f"afade=t=in:d=0.6,afade=t=out:st={total - TAIL:.2f}:d={TAIL},alimiter=limit=0.95",
+                        "-ar", "44100", "-ac", "2", audio], check=True)
+        durs = [durs[0] + LEAD] + durs[1:-1] + [durs[-1] + TAIL] if len(durs) > 1 else [durs[0] + LEAD + TAIL]
+    else:
+        audio = voice
     made = []
     for tag, (Wd, Hd) in (("tall", (1080, 1920)), ("wide", (1920, 1080))):
         clips = []
