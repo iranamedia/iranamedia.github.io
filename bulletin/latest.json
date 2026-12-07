@@ -1,13 +1,13 @@
 {
- "stamp": "ساعت ۷ به وقت تهران، دوشنبه ۱۶ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۸ به وقت تهران، دوشنبه ۱۶ آذر سال ۲۵۸۵",
  "items": [
   {
-   "title": "هه‌نگاو: اعدام سه زندانی، از جمله یک مادر و پسرش، در زاهدان",
-   "body": "به گزارش سازمان مدافع حقوق بشر هه‌نگاو، جمهوری اسلامی سه زندانی را در زاهدان اعدام کرد که یک مادر و پسرش در میان آنان بودند. این سازمان مدافع حقوق بشر گزارش این اعدام‌ها را یکشنبه ۱۵ آذر منتشر کرده است. هه‌نگاو پیش‌تر نیز گزارش داده بود که جمهوری اسلامی پنجشنبه ۱۳ آذر هفت زندانی را در پنج زندان اعدام کرد و آدینه ۱۴ آذر دو زندانی دیگر، از جمله یک تن از افغانستان، در زندان مرکزی قم اعدام شدند."
+   "title": "هه‌نگاو: محمد جعفری در پیوند با خیزش دی‌ماه ۲۵۸۴ به اعدام محکوم شد",
+   "body": "به گزارش سازمان مدافع حقوق بشر هه‌نگاو، مراجع قضایی جمهوری اسلامی محمد جعفری را در پیوند با خیزش سراسری دی‌ماه ۲۵۸۴ به اعدام محکوم کرده‌اند. این گزارش یکشنبه ۱۵ آذر منتشر شد. سازمان نامبرده‌ی مدافع حقوق بشر پیش‌تر گزارش داده بود که پنجشنبه ۱۳ آذر بهروز غلامی نیز در مشهد در پیوند با همان خیزش به اعدام محکوم شده است. به این ترتیب، شمار کسانی که در پیوند با خیزش دی‌ماه با حکم اعدام روبه‌رو هستند همچنان رو به افزایش است."
   },
   {
-   "title": "هه‌نگاو: محمد جعفری در پیوند با خیزش دی‌ماه ۲۵۸۴ به اعدام محکوم شد",
-   "body": "سازمان نامبرده‌ی مدافع حقوق بشر گزارش داده است که مراجع قضایی جمهوری اسلامی محمد جعفری را در پیوند با خیزش سراسری دی‌ماه ۲۵۸۴ به اعدام محکوم کرده‌اند. این گزارش یکشنبه ۱۵ آذر منتشر شد. به گزارش همین سازمان مدافع حقوق بشر، پنجشنبه ۱۳ آذر نیز بهروز غلامی در مشهد در پیوند با همان خیزش به اعدام محکوم شده بود."
+   "title": "هه‌نگاو: اعدام سه زندانی، از جمله یک مادر و پسرش، در زاهدان",
+   "body": "این سازمان مدافع حقوق بشر گزارش داده است که جمهوری اسلامی سه زندانی را در زاهدان اعدام کرد که یک مادر و پسرش در میان آنان بودند. به گزارش هه‌نگاو، جمهوری اسلامی در روزهای ۱۳ و ۱۴ آذر نیز دست‌کم نُه زندانی دیگر را در زندان‌های گوناگون، از جمله زندان مرکزی قم، اعدام کرده بود."
   }
  ],
  "say": {
@@ -15,10 +15,10 @@
   "بهروز غلامی": "بِهروزِ غُلامی"
  },
  "sources": [
-  {"name": "Hengaw: Iran executes three prisoners, including mother and son, in Zahedan", "url": "https://hengaw.org/en/content/news-execution-2026-12-06-18386"},
   {"name": "Hengaw: Iran sentences Mohammad Jafari to death over January protests", "url": "https://hengaw.org/en/content/news-sentences-2026-12-06-18381"},
+  {"name": "Hengaw: Behrouz Gholami sentenced to death over January protests in Mashhad", "url": "https://hengaw.org/en/content/news-sentences-2026-12-04-18365"},
+  {"name": "Hengaw: Iran executes three prisoners, including mother and son, in Zahedan", "url": "https://hengaw.org/en/content/news-execution-2026-12-06-18386"},
   {"name": "Hengaw: Iran carries out seven executions in five prisons", "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"},
-  {"name": "Hengaw: Two prisoners executed in Qom Central Prison", "url": "https://hengaw.org/en/content/news-execution-2026-12-05-18371"},
-  {"name": "Hengaw: Behrouz Gholami sentenced to death over January protests in Mashhad", "url": "https://hengaw.org/en/content/news-sentences-2026-12-04-18365"}
+  {"name": "Hengaw: Two prisoners executed in Qom Central Prison", "url": "https://hengaw.org/en/content/news-execution-2026-12-05-18371"}
  ]
 }
