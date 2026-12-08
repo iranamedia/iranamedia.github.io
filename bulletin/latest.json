@@ -1,9 +1,13 @@
 {
- "stamp": "ساعت ۱۱ به وقت تهران، سه‌شنبه ۱۷ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۱۲ به وقت تهران، سه‌شنبه ۱۷ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "هه‌نگاو: اعدام امین پوراصغر عزیزی در زندان بابلسر",
    "body": "به گزارش سازمان مدافع حقوق بشر هه‌نگاو، جمهوری اسلامی امین پوراصغر عزیزی را در زندان بابلسر اعدام کرد؛ این گزارش دوشنبه ۱۶ آذر منتشر شد. این سازمان مدافع حقوق بشر همچنین گزارش داده است که جمهوری اسلامی چهار زندانی را در زندان گرگان اعدام کرده است. به گزارش هه‌نگاو، سه زندانی دیگر، از جمله یک مادر و پسرش، نیز در زاهدان اعدام شده‌اند."
+  },
+  {
+   "title": "عباس عراقچی: هر لحظه ممکن است اوضاع از کنترل خارج شود",
+   "body": "عباس عراقچی، وزیر امور خارجه‌ی جمهوری اسلامی، در نشست دوحه گفت وضعیت میان جمهوری اسلامی و آمریکا تا هنگامی که اعتمادی پدید نیاید خطرناک می‌ماند و هر لحظه ممکن است از کنترل خارج شود. به گزارش خبرگزاری آسوشیتدپرس، او گفت گام بعدی گفت‌وگوها با واشنگتن است و پیشنهاد جمهوری اسلامی برای پایان جنگ بر پایه‌ی تفاهم‌نامه‌ی خرداد پابرجاست. نخست‌وزیر قطر نیز گفت میانجی‌گری برای پایان جنگ با دشواری‌های فراوان روبه‌روست و گاه به بن‌بست می‌رسد. عراقچی همچنین گفت تحریم‌ها پرهزینه‌اند و هنوز با مجتبی خامنه‌ای دیدار نکرده است."
   },
   {
    "title": "هه‌نگاو: دست‌کم ۶۶ اعدام در یک ماه",
@@ -18,14 +22,37 @@
   "هه‌نگاو": "هه‌نگاو",
   "امین پوراصغر عزیزی": "امینِ پوراَصغَرِ عَزیزی",
   "بابلسر": "بابُلسَر",
-  "حوثی‌ها": "حوثی‌ها"
+  "حوثی‌ها": "حوثی‌ها",
+  "عباس عراقچی": "عَباسِ عِراقچی"
  },
  "sources": [
-  {"name": "Hengaw: Amin Pourasghar Azizi executed in Babolsar Central Prison", "url": "https://hengaw.org/en/content/news-execution-2026-12-07-18391"},
-  {"name": "Hengaw: Iran executes four prisoners in Gorgan Central Prison", "url": "https://hengaw.org/en/content/news-general-2026-12-06-18388"},
-  {"name": "Hengaw: three prisoners, including mother and son, executed in Zahedan", "url": "https://hengaw.org/en/content/news-execution-2026-12-06-18386"},
-  {"name": "Hengaw: at least 66 executions during November 2026", "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"},
-  {"name": "Hengaw: seven executions in five prisons", "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"},
-  {"name": "AP: Debris from intercepted Houthi missile in Riyadh injures 4", "url": "https://www.seattletimes.com/nation-world/debris-from-intercepted-houthi-missile-in-riyadh-injures-4-and-other-mideast-news/"}
+  {
+   "name": "Hengaw: Amin Pourasghar Azizi executed in Babolsar Central Prison",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-07-18391"
+  },
+  {
+   "name": "Hengaw: Iran executes four prisoners in Gorgan Central Prison",
+   "url": "https://hengaw.org/en/content/news-general-2026-12-06-18388"
+  },
+  {
+   "name": "Hengaw: three prisoners, including mother and son, executed in Zahedan",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-06-18386"
+  },
+  {
+   "name": "Hengaw: at least 66 executions during November 2026",
+   "url": "https://hengaw.org/en/content/report-execution-2026-12-01-18349"
+  },
+  {
+   "name": "Hengaw: seven executions in five prisons",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-04-18368"
+  },
+  {
+   "name": "AP: Debris from intercepted Houthi missile in Riyadh injures 4",
+   "url": "https://www.seattletimes.com/nation-world/debris-from-intercepted-houthi-missile-in-riyadh-injures-4-and-other-mideast-news/"
+  },
+  {
+   "name": "AP: Iran says war with U.S. remains volatile as leaders at Doha Forum voice frustration",
+   "url": "https://www.pbs.org/newshour/world/iran-says-war-with-u-s-remains-volatile-as-leaders-at-doha-forum-voice-frustration"
+  }
  ]
 }
