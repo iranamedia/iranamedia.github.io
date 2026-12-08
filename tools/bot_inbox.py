@@ -37,6 +37,44 @@ def seconds(s):
 
 state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {"offset": 0, "allowed": [], "files": []}
 allowed = {a if isinstance(a, str) else tag(a) for a in state.get("allowed", [])}
+def fetch_public_video(ch, mid, ts, seconds=120):
+    """ویدیوی بزرگ‌تر از ۲۰ مگابایتِ پستی از کانال همگانی (مانند تلگرام شهریار ایران) را از برگه‌ی همگانی آن می‌گیرد؛
+    ۷۲۰p، تا دو دقیقه‌ی نخست (برای تکه‌ی ۳۵ ثانیه‌ای سیما بس است)."""
+    try:
+        page = urllib.request.urlopen(urllib.request.Request(f"https://t.me/{ch}/{mid}?embed=1&mode=tme",
+                                                             headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
+        src = re.findall(r'<video[^>]+src="([^"]+)"', page)
+        if not src:
+            print("ویدیو در برگه‌ی همگانی نیست (برای تلگرام هم بزرگ است)")
+            return ""
+        import shutil
+        if not shutil.which("ffmpeg"):
+            subprocess.run("sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null", shell=True)
+        prince = ch.lower() == "officialrezapahlavi"
+        where = DIR if prince else EV_DIR
+        os.makedirs(where, exist_ok=True)
+        day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).strftime("%Y-%m-%d")
+        name = f"{day}_{mid}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src[0].replace("&amp;", "&"), "-t", str(seconds),
+                        "-vf", "scale=-2:720", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", os.path.join(where, name)], check=True, timeout=600)
+        meta = {"file": name, "received": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                "caption": "", "from_channel": ch}
+        if not prince:
+            meta["kind"], meta["source"] = "event", ch
+        state.setdefault("files", []).append(meta)
+        print("گرفته شد از برگه‌ی همگانی:", name)
+        return name
+    except Exception as e:
+        print("برگه‌ی همگانی:", e)
+        return ""
+
+
+if len(sys.argv) > 2 and sys.argv[1] == "--fetch":   # دستی: python3 tools/bot_inbox.py --fetch <کانال> <شماره‌ی پست>
+    fetch_public_video(sys.argv[2], int(sys.argv[3]), datetime.datetime.now(datetime.timezone.utc).timestamp())
+    json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    sys.exit(0)
+
 updates = api("getUpdates", offset=state.get("offset", 0), timeout=0, allowed_updates=json.dumps(["message"]))
 os.makedirs(DIR, exist_ok=True)
 for u in updates:
@@ -57,6 +95,14 @@ for u in updates:
     if not media:
         continue
     if media.get("file_size", 0) > 20 * 1024 * 1024:
+        fo = m.get("forward_origin") or {}
+        ch = ((fo.get("chat") or {}).get("username") or (m.get("forward_from_chat") or {}).get("username") or "")
+        mid = fo.get("message_id") or m.get("forward_from_message_id")
+        if ch and mid and ext == ".mp4":              # فرستاده از کانال همگانی: از برگه‌ی همگانی همان پست
+            got = fetch_public_video(ch, mid, m.get("forward_date") or fo.get("date") or m["date"])
+            if got:
+                api("sendMessage", chat_id=m["chat"]["id"], text=f"گرفته شد ✅ {got} — از برگه‌ی همگانی کانال (فایل برای ربات بزرگ بود).")
+                continue
         print("بزرگ‌تر از ۲۰ مگابایت؛ تلگرام به ربات نمی‌دهد. تکه‌ای کوتاه‌تر بفرستید.")
         api("sendMessage", chat_id=m["chat"]["id"], text="این فایل بزرگ‌تر از ۲۰ مگابایت است و ربات نمی‌تواند آن را بگیرد. لطفاً تکه‌ای کوتاه‌تر بفرستید.")
         continue

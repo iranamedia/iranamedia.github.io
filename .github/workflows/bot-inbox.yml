@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "10,40 * * * *"
   workflow_dispatch:
+    inputs:
+      fetch:
+        description: "دستی: ویدیوی بزرگ یک پست همگانی، «کانال شماره» (مانند OfficialRezaPahlavi 1923)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -18,7 +22,9 @@ jobs:
       - name: دریافت
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: python3 tools/bot_inbox.py
+          FETCH: ${{ inputs.fetch }}
+        run: |
+          if [ -n "$FETCH" ]; then python3 tools/bot_inbox.py --fetch $FETCH; else python3 tools/bot_inbox.py; fi
       - name: ثبت
         run: |
           mkdir -p assets/events && git add assets/prince assets/events bulletin/bot_inbox.json
