@@ -245,7 +245,7 @@ def build(out, voice_name, voice_id):
     if MUSIC and os.path.exists(bed):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-stream_loop", "-1", "-i", bed, "-filter_complex",
                         f"[0:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}:all=1,apad,asplit=2[v][sc];"
-                        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.45[m];"
+                        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.9[m];"
                         f"[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=60:release=700[duck];"
                         f"[v][duck]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},"
                         f"afade=t=in:d=0.6,afade=t=out:st={total - TAIL:.2f}:d={TAIL},alimiter=limit=0.95",
