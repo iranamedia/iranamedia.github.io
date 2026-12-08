@@ -5,6 +5,7 @@ import json, os, subprocess, sys, urllib.request
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "tools"))
 import tv  # noqa: E402
 from PIL import Image, ImageDraw, ImageFilter  # noqa: E402
 
@@ -16,7 +17,7 @@ VOICES = {"matilda": "XrExE9yKIg1WjnnlVkGX", "sarah": "EXAVITQu4vr4xnSDxMaL"}   
 SCRIPT = [
     ("intro", "رسانه ایرانا، اکنون در گوشی شما!"),
     ("what", "خبرهای ایران سر هر ساعت، رادیو و سیمای ایرانا، و پیام‌های شهریار ایران؛ همه در یک اپ."),
-    ("light", "سبک و رایگان است، و آخرین خبرها را بی‌اینترنت هم نشان می‌دهد."),
+    ("light", "سَبُک و رایگان است، و آخرین خبرها را بی‌اینترنت هم نشان می‌دهد."),
     ("get", "برای دریافت، روی پیوند همین آگهی بزنید."),
     ("end", "رسانه ایرانا؛ خبرهای ایران، سر هر ساعت."),
 ]
@@ -232,12 +233,19 @@ def build(out, voice_name, voice_id):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", voice], check=True)
     audio = os.path.join(work, "mix.wav")
-    bed = os.path.join(HERE, "assets", "bed.mp3")          # زیرآهنگ ایرانا (همان آهنگ سرآغاز رادیو)
+    total = LEAD + dur(voice) + TAIL
+    bed = os.path.join(work, "music.wav")                  # زیرآهنگ ویژه‌ی آگهی (tools/ad_music.py)
+    if MUSIC:
+        try:
+            import ad_music
+            ad_music.make(total + 0.5, bed)
+        except Exception as e:
+            print("زیرآهنگ ساخته نشد:", e, flush=True)
+            bed = os.path.join(HERE, "assets", "bed.mp3")
     if MUSIC and os.path.exists(bed):
-        total = LEAD + dur(voice) + TAIL
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", voice, "-stream_loop", "-1", "-i", bed, "-filter_complex",
                         f"[0:a]aresample=44100,aformat=channel_layouts=stereo,adelay={int(LEAD * 1000)}:all=1,apad,asplit=2[v][sc];"
-                        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.5[m];"
+                        f"[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.45[m];"
                         f"[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=60:release=700[duck];"
                         f"[v][duck]amix=inputs=2:duration=longest:normalize=0,atrim=0:{total:.2f},"
                         f"afade=t=in:d=0.6,afade=t=out:st={total - TAIL:.2f}:d={TAIL},alimiter=limit=0.95",
