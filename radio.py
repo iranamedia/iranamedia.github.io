@@ -352,7 +352,7 @@ def prince_clip(b):
         total = dur(path)
         start = min(float(meta.get("start", 0)), max(total - 1, 0))
         end = float(meta.get("end", 0)) or total
-        length = max(0.0, min(end - start, CLIP_MAX, total - start))
+        length = max(0.0, min(end - start, float(meta.get("max_len", CLIP_MAX)), total - start))   # max_len: تکه‌ی برگزیده‌ی رسانه
         return (path, start, length) if length >= 3 else None
     return None
 
