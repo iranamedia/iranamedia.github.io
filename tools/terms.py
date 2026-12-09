@@ -124,12 +124,32 @@ def no_origin(text):
     return text
 
 
+# شهریار ایران با فعل جمع (گفتند، افزودند، خواستند، فراخواندند، فرمودند…)
+SHAH = r"(?:شهریار[\s\u200c]*ایران|رضا[\s\u200c]*شاه[\s\u200c]*دوم|رضاشاه[\s\u200c]*دوّ?م|شاهزاده[\s\u200c]*رضا[\s\u200c]*پهلوی|شاهزاده|ایشان)"
+SPEECH = r"گفت|افزود|خواست|فراخواند|نوشت|فرمود|گفته[\s\u200c]*است|افزوده[\s\u200c]*است"
+OTHER = r"کرد|داد|دانست|خواند|شمرد|ساخت"
+END = r"(?=[\s\u200c]*(?:که|و|،|:|\.|؛|!|$)|\s+(?:[«\"]))"
+
+
+def royal(sentence):
+    """جمله‌ای که نهادش شهریار ایران است (در شش واژه‌ی نخست): فعل‌های گفتن همه جمع؛ فعل دیگر تنها اگر نخستین فعل جمله باشد."""
+    head = " ".join(sentence.split()[:6])
+    if not re.search(SHAH, head):
+        return sentence
+    B, A = r"(?<![\w\u200c])(?<!می[\s\u200c])(?<!می\u200c)", r"(?!ند)(?![\w\u200c])"
+    first = re.search(rf"{B}({SPEECH}|{OTHER}){A}(?![\s\u200c]*و[\s\u200c]*گو)", sentence)
+    if first and re.fullmatch(OTHER, first.group(1)) and re.match(END, sentence[first.end():]):
+        sentence = sentence[:first.end()] + "ند" + sentence[first.end():]
+    return re.sub(rf"{B}({SPEECH}){A}(?![\s\u200c]*و[\s\u200c]*گو)",
+                  lambda m: re.sub(r"[\s\u200c]+است$", "‌اند", m.group(1)) if re.search(r"ه[\s\u200c]+است$", m.group(1)) else m.group(1) + "ند", sentence)
+
+
 def fix(text):
     for pat, rep in TERMS:
         text = re.sub(pat, rep, text)
     text = no_origin(text)
     text = fix_dates(text)                          # تاریخ‌ها بر پایه‌ی گاهنامه‌ی ایرانی
-    return "".join(own_trade(p) for p in re.split(r"(?<=[.!؟?؛])", text))
+    return "".join(royal(own_trade(p)) for p in re.split(r"(?<=[.!؟?؛])", text))
 
 
 if __name__ == "__main__":
