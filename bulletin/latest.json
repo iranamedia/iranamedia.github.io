@@ -1,5 +1,5 @@
 {
- "stamp": "ساعت ۲۲ به وقت تهران، پنجشنبه ۱۹ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۲۳ به وقت تهران، پنجشنبه ۱۹ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "هه‌نگاو: بازداشت یک تن ۱۸ ساله در ایوان به دلیل نوشته‌های اعتراضی",
@@ -14,15 +14,24 @@
    "body": "هه‌نگاو همچنین گزارش می‌دهد که جمهوری اسلامی سپیده‌دم یکشنبه ۱۲ مهر زهرا ابوویسانی، ۴۱ ساله و مادر چهار فرزند، را در زندان مرکزی اصفهان (دستگرد) اعدام کرده است؛ خبر این اعدام نزدیک به دو ماه پس از آن روشن شد. مراجع قضایی جمهوری اسلامی در اصفهان او را با اتهام‌های مربوط به مواد مخدر به اعدام محکوم کرده بودند. او نزدیک به هشت سال پیش بازداشت شده بود و رسانه‌های حکومتی و قوه قضاییه جمهوری اسلامی اعدام او را اعلام نکرده‌اند."
   },
   {
+   "title": "فولکر تورک: جمهوری اسلامی از ۱۱ دی ۲۵۸۴ تاکنون دست‌کم ۷۷۰ تن را اعدام کرده است",
+   "body": "فولکر تورک، کمیسر عالی حقوق بشر سازمان ملل، گفت جمهوری اسلامی از ۱۱ دی ۲۵۸۴ تا سه‌شنبه ۱۷ آذر دست‌کم ۷۷۰ تن را اعدام کرده است و شمار واقعی می‌تواند بیشتر باشد. به گفته‌ی او، بیش از ۲۰۰ تن با اتهام‌های مبهم امنیتی همچنان با حکم اعدام روبه‌رو هستند."
+  },
+  {
    "title": "حکم ۵ سال زندان برای علی حمید در ارومیه",
    "body": "علی حمید که مهرماه ۲۵۸۴ در راه اروپا نزدیک ارومیه به دست مأموران سپاه پاسداران انقلاب اسلامی بازداشت شده بود، با اتهام «عضویت در یگان‌های مدافع خلق» به ۵ سال زندان محکوم شده و در زندان مرکزی ارومیه در حبس است. به گزارش هه‌نگاو، او در بازداشت از داشتن وکیل، دیدار با خانواده و تماس تلفنی محروم بود."
   },
   {
    "title": "اعدام یک زندانی در زندان مرکزی بابلسر",
    "body": "به گزارش هه‌نگاو، جمهوری اسلامی صبح چهارشنبه ۴ آذر امین پوراصغر عزیزی، نزدیک به ۶۰ ساله و پدر دو فرزند، را با اتهام‌های مربوط به مواد مخدر در زندان مرکزی بابلسر اعدام کرد؛ این اعدام از سوی مقامات جمهوری اسلامی اعلام نشده است."
+  },
+  {
+   "title": "شهریار ایران: به کارزار «نور پیروز است» بپیوندید",
+   "body": "شاهزاده رضا پهلوی سه‌شنبه ۱۷ آذر در پیامی ویدیویی در تلگرام رسمی خود از همه‌ی ایرانیان خواستند به کارزار «نور پیروز است» بپیوندند و برای نخستین سالگرد انقلاب شیر و خورشید و بزرگداشت جاویدنامان ۱۸ و ۱۹ دی آماده شوند."
   }
  ],
  "say": {
+  "فولکر تورک": "فولکِر تورک",
   "هه‌نگاو": "هِنگاو",
   "روژان حیدریان": "روژانِ حِیدَریان",
   "فرزاد مشایخی": "فرزادِ مَشایِخی",
@@ -31,10 +40,33 @@
   "امین پوراصغر عزیزی": "امینِ پوراَصغَرِ عَزیزی"
  },
  "sources": [
-  {"name": "Hengaw: Rojan Heydarian arrested in Eyvan", "url": "https://hengaw.org/en/content/news-general-2026-12-10-18414"},
-  {"name": "Hengaw: Farzad Mashayekhi executed in Jiroft", "url": "https://hengaw.org/en/content/news-general-2026-12-10-18413"},
-  {"name": "Hengaw: Zahra Abuveisani executed in Isfahan", "url": "https://hengaw.org/en/content/news-execution-2026-12-09-18410"},
-  {"name": "Hengaw: Ali Hamid begins five-year sentence in Urmia", "url": "https://hengaw.org/en/content/news-sentences-2026-12-10-18416"},
-  {"name": "Hengaw: Amin Pourasghar Azizi executed in Babolsar", "url": "https://hengaw.org/en/content/news-execution-2026-12-07-18391"}
+  {
+   "name": "Hengaw: Rojan Heydarian arrested in Eyvan",
+   "url": "https://hengaw.org/en/content/news-general-2026-12-10-18414"
+  },
+  {
+   "name": "Hengaw: Farzad Mashayekhi executed in Jiroft",
+   "url": "https://hengaw.org/en/content/news-general-2026-12-10-18413"
+  },
+  {
+   "name": "Hengaw: Zahra Abuveisani executed in Isfahan",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-09-18410"
+  },
+  {
+   "name": "Hengaw: Ali Hamid begins five-year sentence in Urmia",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-10-18416"
+  },
+  {
+   "name": "Hengaw: Amin Pourasghar Azizi executed in Babolsar",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-07-18391"
+  },
+  {
+   "name": "UN High Commissioner Volker Türk (via IranWire)",
+   "url": "https://iranwire.com/en/news/161333-un-rights-chief-says-iran-has-increased-executions-ahead-of-january-protest-anniversary/"
+  },
+  {
+   "name": "تلگرام رسمی شهریار ایران",
+   "url": "https://t.me/OfficialRezaPahlavi/1923"
+  }
  ]
 }
