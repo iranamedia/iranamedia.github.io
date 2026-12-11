@@ -11,7 +11,7 @@
   },
   {
    "title": "جمهوری اسلامی برای کمبود سوخت شنبه را تعطیل کرد",
-   "body": "سخنگوی دولت جمهوری اسلامی اعلام کرد شنبه ۲۱ آذر برای مدیریت مصرف سوخت و جلوگیری از گسترش آنفلوآنزا تعطیل عمومی است. پیش‌تر نیز مدرسه‌ها و دانشگاه‌ها دست‌کم در پنج استان برای صرفه‌جویی در انرژی تا ۳۰ آذر بسته شده بودند. کمبود انرژی در زمستان امسال بسیاری از استان‌ها را فراگرفته است."
+   "body": "سخنگوی دولت جمهوری اسلامی اعلام کرد شنبه ۲۱ آذر برای مدیریت مصرف سوخت و جلوگیری از گسترش آنفلوآنزا تعطیل عمومی است. پیش‌تر نیز مدرسه‌ها و دانشگاه‌ها دست‌کم در پنج استان برای صرفه‌جویی در انرژی تا ۳۰ آذر بسته شده بودند."
   },
   {
    "title": "بازداشت روژان حیدریان، ۱۸ ساله، در زرنه",
@@ -43,12 +43,33 @@
   "دهدشت": "دِهدَشت"
  },
  "sources": [
-  {"name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026", "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"},
-  {"name": "HRANA, December 7, 2026", "url": "https://www.en-hrana.org/three-political-defendants-sentenced-to-death/"},
-  {"name": "Al Jazeera (news agencies), December 11, 2026", "url": "https://aljazeera.com/news/liveblog/2026/12/11/iran-war-live-tehran-closes-some-schools-to-save-energy-as-shortages-hit"},
-  {"name": "HRANA, December 10, 2026", "url": "https://www.en-hrana.org/rojan-heydarian-arrested-by-security-forces-in-zarneh/"},
-  {"name": "HRANA, December 9, 2026", "url": "https://www.en-hrana.org/omid-heydarian-arrested-in-tehran/"},
-  {"name": "HRANA, December 10, 2026", "url": "https://www.en-hrana.org/three-prisoners-executed-in-quchan-dehdasht-and-sari-prisons/"},
-  {"name": "HRANA, December 9, 2026", "url": "https://www.en-hrana.org/abolfazl-haddadi-sentenced-to-one-year-on-appeal/"}
+  {
+   "name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026",
+   "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"
+  },
+  {
+   "name": "HRANA, December 7, 2026",
+   "url": "https://www.en-hrana.org/three-political-defendants-sentenced-to-death/"
+  },
+  {
+   "name": "Arab News: Iran declares public holiday on Saturday to save energy, December 11, 2026",
+   "url": "https://www.arabnews.pk/middle-east/iran-declares-public-holiday-on-saturday-to-save-energy-3009686"
+  },
+  {
+   "name": "HRANA, December 10, 2026",
+   "url": "https://www.en-hrana.org/rojan-heydarian-arrested-by-security-forces-in-zarneh/"
+  },
+  {
+   "name": "HRANA, December 9, 2026",
+   "url": "https://www.en-hrana.org/omid-heydarian-arrested-in-tehran/"
+  },
+  {
+   "name": "HRANA, December 10, 2026",
+   "url": "https://www.en-hrana.org/three-prisoners-executed-in-quchan-dehdasht-and-sari-prisons/"
+  },
+  {
+   "name": "HRANA, December 9, 2026",
+   "url": "https://www.en-hrana.org/abolfazl-haddadi-sentenced-to-one-year-on-appeal/"
+  }
  ]
 }
