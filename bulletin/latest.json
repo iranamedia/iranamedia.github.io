@@ -1,18 +1,27 @@
 {
- "stamp": "ساعت ۲۳ به وقت تهران، آدینه ۲۰ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۰ به وقت تهران، شنبه ۲۱ آذر سال ۲۵۸۵",
  "items": [
   {
-   "title": "سپاه پاسداران انقلاب اسلامی: یک نفتکش در شمال جزیره‌ی غنم عمان و دیگری در خاور تنگه‌ی هرمز با مین برخورد کردند",
-   "body": "به گزارش رویترز، نیروی دریایی سپاه پاسداران انقلاب اسلامی جای برخورد دو نفتکش با مین دریایی در تنگه‌ی هرمز را اعلام کرد: یکی در شمال جزیره‌ی غنم عمان و دیگری در بخش خاوری تنگه. به گفته‌ی سپاه که تلویزیون دولتی جمهوری اسلامی آدینه آن را پخش کرد، این برخوردها انفجار و آتش‌سوزی سختی در پی داشته است. سپاه پاسداران انقلاب اسلامی تاکنون نام، پرچم و سرنوشت خدمه‌ی این نفتکش‌ها را نگفته است. رویترز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
+   "title": "سپاه پاسداران انقلاب اسلامی: نفتکش‌هایی که سامانه‌ی مکان‌یابی را خاموش کنند با خطر جدی مین روبه‌رو هستند",
+   "body": "نیروی دریایی سپاه پاسداران انقلاب اسلامی پس از برخورد دو نفتکش با مین در تنگه‌ی هرمز هشدار داد نفتکش‌هایی که سامانه‌ی مکان‌یابی خود را خاموش کنند یا از راه‌های «غیرمجاز» بگذرند، با خطر «جدی» مین روبه‌رو خواهند بود. به گفته‌ی سپاه، یکی از این دو نفتکش در شمال جزیره‌ی غنم عمان و دیگری در خاور تنگه با مین برخورد کرد و هر دو منفجر شدند و آتش گرفتند. سپاه پاسداران انقلاب اسلامی این نفتکش‌ها را «متخلف» خوانده، اما نام، پرچم و سرنوشت خدمه‌ی آن‌ها را نگفته است. رویترز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
+  },
+  {
+   "title": "امروز شنبه ۲۱ آذر با کمبود سوخت تعطیل عمومی است",
+   "body": "امروز شنبه ۲۱ آذر به فرمان دولت جمهوری اسلامی در سراسر کشور تعطیل عمومی است. سخنگوی دولت جمهوری اسلامی این تعطیلی را برای مدیریت مصرف سوخت و جلوگیری از گسترش آنفلوآنزا اعلام کرده بود. پیش‌تر نیز مدرسه‌ها و دانشگاه‌ها دست‌کم در پنج استان برای صرفه‌جویی در انرژی تا ۳۰ آذر بسته شده بودند."
+  },
+  {
+   "title": "هرانا: اعدام دو زندانی در زندان‌های بم و شاهرود",
+   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، جمهوری اسلامی دو زندانی را در زندان بم و زندان شاهرود اعدام کرده است. این دو اعدام در پی موج پیاپی اعدام‌ها در زندان‌های کشور گزارش شده است. این سازمان مدافع حقوق بشر پیش‌تر نیز از اعدام چهار زندانی در زندان‌های سمنان، تبریز، رامهرمز و جیرفت خبر داده بود."
   }
  ],
  "say": {
   "غنم": "غَنَم"
  },
  "sources": [
-  {
-   "name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026",
-   "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"
-  }
+  {"name": "Bastille Post: Iran's IRGC says 2 \"violating\" tankers explode after hitting mines in Hormuz Strait, December 11, 2026", "url": "https://www.bastillepost.com/global/article/6448892-irans-irgc-says-2-violating-tankers-explode-after-hitting-mines-in-hormuz-strait"},
+  {"name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz", "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"},
+  {"name": "Arab News: Iran declares public holiday on Saturday to save energy", "url": "https://www.arabnews.pk/middle-east/iran-declares-public-holiday-on-saturday-to-save-energy-3009686"},
+  {"name": "HRANA: Execution of two prisoners in Bam and Shahroud prisons", "url": "https://www.en-hrana.org/execution-of-two-prisoners-in-bam-and-shahroud-prisons/"},
+  {"name": "HRANA: Four prisoners executed in Semnan, Tabriz, Ramhormoz and Jiroft prisons", "url": "https://www.en-hrana.org/four-prisoners-executed-in-semnan-tabriz-ramhormoz-and-jiroft-prisons/"}
  ]
 }
