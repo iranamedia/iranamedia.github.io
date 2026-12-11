@@ -1,63 +1,18 @@
 {
- "stamp": "ساعت ۲۲ به وقت تهران، آدینه ۲۰ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۲۳ به وقت تهران، آدینه ۲۰ آذر سال ۲۵۸۵",
  "items": [
   {
-   "title": "سپاه پاسداران انقلاب اسلامی: برخورد نفتکش‌ها با مین در تنگه‌ی هرمز؛ دو نفتکش دیگر بازگشتند",
-   "body": "به گزارش خبرگزاری آناتولی، نیروی دریایی سپاه پاسداران انقلاب اسلامی آدینه اعلام کرد دو نفتکش در تنگه‌ی هرمز، در آب‌های نزدیک شبه‌جزیره‌ی مسندم عمان، با مین دریایی برخورد کرده و آتش گرفته‌اند. سپاه پیش‌تر در همین روز گفته بود سه نفتکش شامگاه پنجشنبه ۱۹ آذر با سامانه‌ی موقعیت‌یاب خاموش به پهنه‌ای ممنوعه در خاور تنگه درآمدند؛ یکی با مین برخورد کرد و آتش گرفت و دو نفتکش دیگر به آبراه پارس بازگشتند. سپاه پاسداران انقلاب اسلامی نام، پرچم، بار و خدمه‌ی این نفتکش‌ها را نگفته و هیچ نهاد دریایی برخورد با مین را تأیید نکرده است. رویترز نیز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
-  },
-  {
-   "title": "هرانا: اعدام دو زندانی در زندان‌های بم و شاهرود",
-   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، جمهوری اسلامی دو زندانی را در زندان بم و زندان شاهرود اعدام کرده است. این دو اعدام در پی موج پیاپی اعدام‌ها در زندان‌های کشور گزارش شده است. پیش‌تر نیز چهار زندانی در زندان‌های سمنان، تبریز، رامهرمز و جیرفت اعدام شده بودند."
-  },
-  {
-   "title": "تأیید حکم حبس جواد چیره‌نژاد در استان خوزستان",
-   "body": "سازمان نامبرده‌ی مدافع حقوق بشر گزارش داده است مراجع قضایی جمهوری اسلامی در استان خوزستان در مرحله‌ی تجدیدنظر حکم حبس جواد چیره‌نژاد را تأیید کرده‌اند. با این تأیید، حکم زندان او قطعی شده است."
-  },
-  {
-   "title": "بازداشت روژان حیدریان در زرنه",
-   "body": "این سازمان مدافع حقوق بشر همچنین گزارش داده است مأموران جمهوری اسلامی روژان حیدریان را در زرنه بازداشت کرده‌اند."
-  },
-  {
-   "title": "جمهوری اسلامی برای کمبود سوخت شنبه را تعطیل کرد",
-   "body": "سخنگوی دولت جمهوری اسلامی اعلام کرد شنبه ۲۱ آذر برای مدیریت مصرف سوخت و جلوگیری از گسترش آنفلوآنزا تعطیل عمومی است. پیش‌تر نیز مدرسه‌ها و دانشگاه‌ها دست‌کم در پنج استان برای صرفه‌جویی در انرژی تا ۳۰ آذر بسته شده بودند."
+   "title": "سپاه پاسداران انقلاب اسلامی: یک نفتکش در شمال جزیره‌ی غنم عمان و دیگری در خاور تنگه‌ی هرمز با مین برخورد کردند",
+   "body": "به گزارش رویترز، نیروی دریایی سپاه پاسداران انقلاب اسلامی جای برخورد دو نفتکش با مین دریایی در تنگه‌ی هرمز را اعلام کرد: یکی در شمال جزیره‌ی غنم عمان و دیگری در بخش خاوری تنگه. به گفته‌ی سپاه که تلویزیون دولتی جمهوری اسلامی آدینه آن را پخش کرد، این برخوردها انفجار و آتش‌سوزی سختی در پی داشته است. سپاه پاسداران انقلاب اسلامی تاکنون نام، پرچم و سرنوشت خدمه‌ی این نفتکش‌ها را نگفته است. رویترز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
   }
  ],
  "say": {
-  "مسندم": "مُسَندَم",
-  "چیره‌نژاد": "چیره‌نِژاد",
-  "جواد چیره‌نژاد": "جوادِ چیره‌نِژاد",
-  "روژان حیدریان": "روژانِ حِیدَریان",
-  "زرنه": "زَرنه",
-  "رامهرمز": "رامْهُرمُز"
+  "غنم": "غَنَم"
  },
  "sources": [
   {
-   "name": "Middle East Monitor (Anadolu): Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz, December 11, 2026",
-   "url": "https://www.middleeastmonitor.com/20261211-iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/"
-  },
-  {
    "name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026",
-   "url": "https://www.arabnews.pk/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3009689"
-  },
-  {
-   "name": "HRANA: Execution of Two Prisoners in Bam and Shahroud Prisons",
-   "url": "https://www.en-hrana.org/execution-of-two-prisoners-in-bam-and-shahroud-prisons/"
-  },
-  {
-   "name": "HRANA: Four Prisoners Executed in Semnan, Tabriz, Ramhormoz, and Jiroft Prisons",
-   "url": "https://www.en-hrana.org/four-prisoners-executed-in-semnan-tabriz-ramhormoz-and-jiroft-prisons/"
-  },
-  {
-   "name": "HRANA: Khuzestan Court of Appeals Upholds Prison Sentence Against Javad Chirehnejad",
-   "url": "https://www.en-hrana.org/khuzestan-court-of-appeals-upholds-prison-sentence-against-javad-chirehnejad/"
-  },
-  {
-   "name": "HRANA: Rojan Heydarian Arrested by Security Forces in Zarneh",
-   "url": "https://www.en-hrana.org/rojan-heydarian-arrested-by-security-forces-in-zarneh/"
-  },
-  {
-   "name": "Arab News: Iran declares public holiday on Saturday to save energy, December 11, 2026",
-   "url": "https://www.arabnews.pk/middle-east/iran-declares-public-holiday-on-saturday-to-save-energy-3009686"
+   "url": "https://www.arabnews.com/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3016101"
   }
  ]
 }
