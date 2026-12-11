@@ -1,17 +1,17 @@
 {
- "stamp": "ساعت ۲۰ به وقت تهران، آدینه ۲۰ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۲۱ به وقت تهران، آدینه ۲۰ آذر سال ۲۵۸۵",
  "items": [
   {
-   "title": "سپاه پاسداران انقلاب اسلامی: دو نفتکش در آب‌های نزدیک شبه‌جزیره‌ی مسندم با مین برخورد کردند و آتش گرفتند",
-   "body": "به گزارش خبرگزاری آناتولی، نیروی دریایی سپاه پاسداران انقلاب اسلامی آدینه در بیانیه‌ای که رسانه‌ی حکومتی پخش کرد اعلام کرد دو نفتکش در تنگه‌ی هرمز، در آب‌های نزدیک شبه‌جزیره‌ی مسندم عمان، با مین دریایی برخورد کرده و آتش گرفته‌اند. سپاه نام و پرچم این نفتکش‌ها را نگفته و درباره‌ی خدمه، بار یا آسیب‌دیدگان احتمالی چیزی اعلام نکرده است. سپاه پاسداران انقلاب اسلامی هشدار داد نفتکش‌هایی که از راه‌های بدونِ مجوز و با سامانه‌ی موقعیت‌یاب خاموش رفت‌وآمد می‌کنند، در خطر برخورد با مین هستند. رویترز نیز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
-  },
-  {
-   "title": "هرانا: حکم حبس علی غفاری، بازداشت‌شده‌ی خیزش دی‌ماه ۲۵۸۴",
-   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، مراجع قضایی جمهوری اسلامی در تهران علی غفاری را به اتهام‌هایی از جمله «اجتماع و تبانی علیه جمهوری اسلامی» به حکم حبس ۵ سال زندان محکوم کرده‌اند که با چشم‌پوشی او از تجدیدنظر به سه سال و نُه ماه کاهش یافته است. او پس از بازداشت در بهار ۲۵۸۵ و آزادی با وثیقه، در شهریور دوباره بازداشت شد و اکنون در زندان تهران بزرگ در حبس است."
+   "title": "سپاه پاسداران انقلاب اسلامی: برخورد نفتکش‌ها با مین در تنگه‌ی هرمز؛ دو نفتکش دیگر بازگشتند",
+   "body": "به گزارش خبرگزاری آناتولی، نیروی دریایی سپاه پاسداران انقلاب اسلامی آدینه اعلام کرد دو نفتکش در تنگه‌ی هرمز، در آب‌های نزدیک شبه‌جزیره‌ی مسندم عمان، با مین دریایی برخورد کرده و آتش گرفته‌اند. سپاه پیش‌تر در همین روز گفته بود سه نفتکش شامگاه پنجشنبه ۱۹ آذر با سامانه‌ی موقعیت‌یاب خاموش به پهنه‌ای ممنوعه در خاور تنگه درآمدند؛ یکی با مین برخورد کرد و آتش گرفت و دو نفتکش دیگر به آبراه پارس بازگشتند. سپاه پاسداران انقلاب اسلامی نام، پرچم، بار و خدمه‌ی این نفتکش‌ها را نگفته و هیچ نهاد دریایی برخورد با مین را تأیید نکرده است. رویترز نیز گفته است نتوانسته این گزارش را به‌گونه‌ی مستقل تأیید کند."
   },
   {
    "title": "جمهوری اسلامی برای کمبود سوخت شنبه را تعطیل کرد",
    "body": "سخنگوی دولت جمهوری اسلامی اعلام کرد شنبه ۲۱ آذر برای مدیریت مصرف سوخت و جلوگیری از گسترش آنفلوآنزا تعطیل عمومی است. پیش‌تر نیز مدرسه‌ها و دانشگاه‌ها دست‌کم در پنج استان برای صرفه‌جویی در انرژی تا ۳۰ آذر بسته شده بودند."
+  },
+  {
+   "title": "هرانا: حکم حبس علی غفاری، بازداشت‌شده‌ی خیزش دی‌ماه ۲۵۸۴",
+   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، مراجع قضایی جمهوری اسلامی در تهران علی غفاری را به اتهام‌هایی از جمله «اجتماع و تبانی علیه جمهوری اسلامی» به حکم حبس ۵ سال زندان محکوم کرده‌اند که با چشم‌پوشی او از تجدیدنظر به سه سال و نُه ماه کاهش یافته است. او پس از بازداشت در بهار ۲۵۸۵ و آزادی با وثیقه، در شهریور دوباره بازداشت شد و اکنون در زندان تهران بزرگ در حبس است."
   },
   {
    "title": "سه زندانی سیاسی به اعدام محکوم شدند",
@@ -30,11 +30,33 @@
   "حسین شعبان": "حسینِ شَعبان"
  },
  "sources": [
-  {"name": "Middle East Monitor (Anadolu): Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz, December 11, 2026", "url": "https://www.middleeastmonitor.com/20261211-iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/"},
-  {"name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026", "url": "https://www.arabnews.pk/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3009689"},
-  {"name": "HRANA, December 11, 2026", "url": "https://www.en-hrana.org/january-2026-protests-ali-ghaffari-sentenced-to-prison/"},
-  {"name": "Arab News: Iran declares public holiday on Saturday to save energy, December 11, 2026", "url": "https://www.arabnews.pk/middle-east/iran-declares-public-holiday-on-saturday-to-save-energy-3009686"},
-  {"name": "HRANA, December 7, 2026", "url": "https://www.en-hrana.org/three-political-defendants-sentenced-to-death/"},
-  {"name": "HRANA, December 10, 2026", "url": "https://www.en-hrana.org/several-citizens-arrested-in-razavi-khorasan-province-in-connection-with-january-2026-protests/"}
+  {
+   "name": "Middle East Monitor (Anadolu): Iran says 2 oil tankers catch fire after hitting naval mines in Strait of Hormuz, December 11, 2026",
+   "url": "https://www.middleeastmonitor.com/20261211-iran-says-2-oil-tankers-catch-fire-after-hitting-naval-mines-in-strait-of-hormuz/"
+  },
+  {
+   "name": "Arab News (Reuters): Iran says two oil tankers hit naval mines in Strait of Hormuz, December 11, 2026",
+   "url": "https://www.arabnews.pk/middle-east/iran-says-two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-3009689"
+  },
+  {
+   "name": "GSM Global (Anadolu/Fars): Iran says a tanker hit a mine east of the Strait of Hormuz, two others turned back, December 11, 2026",
+   "url": "https://gsmglobalnews.com/article/d20261211-hormuztanker1.html"
+  },
+  {
+   "name": "HRANA, December 11, 2026",
+   "url": "https://www.en-hrana.org/january-2026-protests-ali-ghaffari-sentenced-to-prison/"
+  },
+  {
+   "name": "Arab News: Iran declares public holiday on Saturday to save energy, December 11, 2026",
+   "url": "https://www.arabnews.pk/middle-east/iran-declares-public-holiday-on-saturday-to-save-energy-3009686"
+  },
+  {
+   "name": "HRANA, December 7, 2026",
+   "url": "https://www.en-hrana.org/three-political-defendants-sentenced-to-death/"
+  },
+  {
+   "name": "HRANA, December 10, 2026",
+   "url": "https://www.en-hrana.org/several-citizens-arrested-in-razavi-khorasan-province-in-connection-with-january-2026-protests/"
+  }
  ]
 }
