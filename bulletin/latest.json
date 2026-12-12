@@ -1,6 +1,10 @@
 {
- "stamp": "ساعت ۲۳ به وقت تهران، شنبه ۲۱ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۰ به وقت تهران، یکشنبه ۲۲ آذر سال ۲۵۸۵",
  "items": [
+  {
+   "title": "هه‌نگاو: حکم سه سال و نه ماه زندان برای علی غفاری، بازداشت‌شده‌ی خیزش دی‌ماه",
+   "body": "به گزارش این سازمان مدافع حقوق بشر، مراجع قضایی جمهوری اسلامی در تهران علی غفاری را که در پیوند با خیزش سراسری دی‌ماه ۲۵۸۴ بازداشت شده بود، به اتهام «اجتماع و تبانی علیه امنیت جمهوری اسلامی» نخست به پنج سال زندان محکوم کردند. این حکم پس از پذیرش آن و چشم‌پوشی او از درخواست تجدیدنظر به سه سال و نه ماه کاهش یافت. علی غفاری نخستین بار در بهار ۲۵۸۵ در تهران بازداشت شد، در اواخر تیرماه با وثیقه آزاد شد و در اوایل شهریور هنگام رفتن به نزد مراجع قضایی جمهوری اسلامی دوباره بازداشت شد. او از آن زمان در زندان تهران بزرگ در حبس است."
+  },
   {
    "title": "هدف قرار گرفتن یک نفتکش با پرچم جزایر مارشال در تنگه‌ی هرمز با پرتابه‌ای ناشناخته",
    "body": "به گزارش سازمان عملیات تجارت دریایی انگلستان (UKMTO)، یک نفتکش که از تنگه‌ی هرمز بیرون می‌رفت، در حدود ۱۵ مایل دریایی شمال خاوری خصب در عمان با پرتابه‌ای ناشناخته در سمت چپ بدنه هدف قرار گرفت و خدمه‌ی آن سالم هستند. این نفتکش پرچم جزایر مارشال دارد و ۱۹ خدمه‌ی هندی در آن بودند. وزیر کشتیرانی هند شنبه ۲۱ آذر گفت هر ۱۹ تن سالم‌اند و آسیبی ندیده‌اند. اندازه‌ی آسیب نفتکش و سرچشمه‌ی پرتابه هنوز روشن نیست."
@@ -33,13 +37,33 @@
   "جواد چیره‌نژاد": "جَوادِ چیره‌نژاد",
   "ابوالفضل حدادی": "ابوالفَضلِ حَدّادی",
   "باغملک": "باغْمَلِک",
-  "هه‌نگاو": "هه‌نگاو"
+  "هه‌نگاو": "هه‌نگاو",
+  "علی غفاری": "عَلیِ غَفّاری"
  },
  "sources": [
-  {"name": "UKMTO / India's shipping minister via The Week – tanker hit off Khasab", "url": "https://theweek.in/news/middle-east/2026/12/12/captain-leon-tanker-attack-strait-of-hormuz.html"},
-  {"name": "Xinhua/Reuters via Daily News Egypt – supertanker ablaze after mine", "url": "https://africa.dailynewsegypt.com/hormuz-mine-supertanker-iran/"},
-  {"name": "Hengaw – prison sentences upheld over Baghmalek memorial", "url": "https://hengaw.org/en/content/news-sentences-2026-12-11-18420"},
-  {"name": "AFP via Times of Israel – provinces shut schools and universities", "url": "https://www.timesofisrael.com/several-iranian-provinces-shutter-schools-and-universities-to-save-energy/"},
-  {"name": "تلگرام رسمی شهریار ایران", "url": "https://t.me/OfficialRezaPahlavi/1924"}
+  {
+   "name": "Hengaw – Ali Ghaffari sentenced to three years and nine months",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-11-18421"
+  },
+  {
+   "name": "UKMTO / India's shipping minister via The Week – tanker hit off Khasab",
+   "url": "https://theweek.in/news/middle-east/2026/12/12/captain-leon-tanker-attack-strait-of-hormuz.html"
+  },
+  {
+   "name": "Xinhua/Reuters via Daily News Egypt – supertanker ablaze after mine",
+   "url": "https://africa.dailynewsegypt.com/hormuz-mine-supertanker-iran/"
+  },
+  {
+   "name": "Hengaw – prison sentences upheld over Baghmalek memorial",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-11-18420"
+  },
+  {
+   "name": "AFP via Times of Israel – provinces shut schools and universities",
+   "url": "https://www.timesofisrael.com/several-iranian-provinces-shutter-schools-and-universities-to-save-energy/"
+  },
+  {
+   "name": "تلگرام رسمی شهریار ایران",
+   "url": "https://t.me/OfficialRezaPahlavi/1924"
+  }
  ]
 }
