@@ -1,5 +1,5 @@
 // Irana service worker: the app shell works offline; news and audio always come fresh from the network.
-const SHELL = 'irana-shell-v3';
+const SHELL = 'irana-shell-v4';
 const FILES = ['./', 'index.html', 'irana.css', 'app.js', 'logo.jpg', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
@@ -15,5 +15,7 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match('latest.json')));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  // صفحه‌ها، شیوه‌نامه و اسکریپت: نخست از شبکه (همیشه تازه)، بی‌شبکه از نسخه‌ی نگه‌داشته
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(s => s.put(e.request, c)); } return r; })
+    .catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
