@@ -1055,11 +1055,24 @@ def prince_photos(rank=0):
         return []
     pics = sorted(f for f in os.listdir(PRINCE_DIR) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
     dated = [f for f in pics if re.match(r"\d{4}-\d{2}-\d{2}", f)]
-    if dated:                                          # rank 0: تازه‌ترین روز (تازه‌ترین خبر ایشان)؛ rank 1: روز پیش از آن
+    if dated:                                          # rank 0: روز تازه‌ترین پیام ایشان (bulletin/prince.json)؛ rank 1: روز پیش از آن
         days = sorted({f[:10] for f in dated}, reverse=True)
         if rank >= len(days):
             return []
         day = days[rank]
+        if rank == 0:                                  # نگاره‌ی همان پیام، نه پیام‌های پیشین
+            import datetime
+            try:
+                pj = json.load(open(os.path.join(HERE, "bulletin", "prince.json"), encoding="utf-8"))
+                t = datetime.datetime.fromisoformat(pj["time"].replace("Z", "+00:00")).date()
+                near = {(t + datetime.timedelta(days=k)).isoformat() for k in (-1, 0, 1)}
+                fit = [d for d in days if d in near]
+                if not fit:
+                    print("نگاره‌ای از پیام تازه‌ی شهریار ایران نیست؛ نگاره‌ی پیام‌های پیشین به کار نمی‌رود", flush=True)
+                    return []
+                day = fit[0]
+            except (OSError, KeyError, ValueError):
+                pass
         pics = [f for f in dated if f[:10] == day]
     else:
         pics = pics[-1:]
