@@ -1048,6 +1048,32 @@ def studio_two():
 PRINCE_DIR = os.path.join(HERE, "assets", "prince")   # عکس‌های شهریار ایران که خود رسانه می‌گذارد
 
 
+def prince_general(rank=0):
+    """نگاره‌های همیشگی شهریار ایران (assets/prince/general، از رسانه) برای خبری که نگاره‌ی ویژه ندارد؛ هر بخش یکی دیگر."""
+    gdir = os.path.join(PRINCE_DIR, "general")
+    pics = sorted(f for f in os.listdir(gdir) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))) if os.path.isdir(gdir) else []
+    if not pics:
+        return []
+    try:
+        stamp = json.load(open(os.path.join(HERE, "bulletin", "latest.json"), encoding="utf-8")).get("stamp", "")
+    except (OSError, ValueError):
+        stamp = ""
+    name = pics[(sum(map(ord, stamp)) + rank) % len(pics)]
+    out = os.path.join(OUT, f"prince_general_{rank}.png")
+    from PIL import ImageFilter
+    im = Image.open(os.path.join(gdir, name)).convert("RGB")
+    bg = im.copy()
+    scale = max(W / bg.width, H / bg.height)
+    bg = bg.resize((int(bg.width * scale) + 1, int(bg.height * scale) + 1)).crop((0, 0, W, H))
+    bg = bg.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.55))
+    scale = min(W / im.width, H / im.height)
+    fg = im.resize((int(im.width * scale), int(im.height * scale)), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+    bg.save(out)
+    print(f"عکس شهریار ایران (همیشگی): {name}", flush=True)
+    return [out]
+
+
 def prince_photos(rank=0):
     """عکس‌های تازه‌ترین روزِ پوشه‌ی assets/prince (نام با تاریخ آغاز می‌شود، مانند 2026-11-07-frankfurt.jpeg)،
     به ترتیب نام، هر کدام در قاب ۱۶:۹. فایل‌های بدونِ تاریخ تنها هنگامی به کار می‌آیند که فایل تاریخ‌دار نباشد."""
@@ -1058,7 +1084,7 @@ def prince_photos(rank=0):
     if dated:                                          # rank 0: روز تازه‌ترین پیام ایشان (bulletin/prince.json)؛ rank 1: روز پیش از آن
         days = sorted({f[:10] for f in dated}, reverse=True)
         if rank >= len(days):
-            return []
+            return prince_general(rank)
         day = days[rank]
         if rank == 0:                                  # نگاره‌ی همان پیام، نه پیام‌های پیشین
             import datetime
@@ -1068,8 +1094,8 @@ def prince_photos(rank=0):
                 near = {(t + datetime.timedelta(days=k)).isoformat() for k in (-1, 0, 1)}
                 fit = [d for d in days if d in near]
                 if not fit:
-                    print("نگاره‌ای از پیام تازه‌ی شهریار ایران نیست؛ نگاره‌ی پیام‌های پیشین به کار نمی‌رود", flush=True)
-                    return []
+                    print("نگاره‌ای از پیام تازه‌ی شهریار ایران نیست؛ نگاره‌ی همیشگی ایشان", flush=True)
+                    return prince_general()
                 day = fit[0]
             except (OSError, KeyError, ValueError):
                 pass
