@@ -70,7 +70,9 @@ def main(path, prince_path):
             until = datetime.datetime.fromisoformat(saved["pin_until"].replace("Z", "+00:00"))
         except ValueError:
             until = None
-        if until and datetime.datetime.now(datetime.timezone.utc) < until:
+        mh = re.search(r"ساعت\s*(\d+)", b.get("stamp", "").translate(FA))
+        hours_ok = not saved.get("pin_hours") or (mh and int(mh.group(1)) % 24 in [int(h) % 24 for h in saved["pin_hours"]])
+        if until and datetime.datetime.now(datetime.timezone.utc) < until and hours_ok:   # pin_hours: تنها در این بخش‌ها
             # رویداد برگزیده‌ی رسانه: تا pin_until در همه‌ی بخش‌ها نخست، حتی پیش از "lead"
             pinned = saved["item"]
             others = [it for it in items if it.get("title") != pinned["title"]]

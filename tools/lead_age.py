@@ -60,7 +60,8 @@ def main(path, out, prince_path="bulletin/prince.json"):
         if is_prince(items[0]) and m and int(m.group(1)) % 24 in VOICED and saved and age_hours(saved) <= 12.5:
             limit = max(limit, 999)                   # نخستین برنامه‌ی سیما پس از رویداد ایشان: نخست می‌ماند
         pin = parse(saved.get("pin_until", "")) if saved else None
-        if is_prince(items[0]) and pin and pin > t:
+        ph = [int(h) % 24 for h in saved.get("pin_hours", [])] if saved else []
+        if is_prince(items[0]) and pin and pin > t and (not ph or (m and int(m.group(1)) % 24 in ph)):
             limit = max(limit, 999)                   # به خواست رسانه تا pin_until نخست است
         if hours > limit and len(items) > 1:
             retired[title] = t.isoformat()
