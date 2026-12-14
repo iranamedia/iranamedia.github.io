@@ -40,7 +40,7 @@
     heads.forEach(function (h) { var s = document.createElement('span'); s.textContent = h; run.appendChild(s); });
     var top = heads.slice(0, 3);
     slides.push({ kind: 'intro', voice: 'intro', label: 'رسانه ایرانا', title: 'تیترهای مهم', list: top,
-      say: sayFix('اینجا رسانه ایرانا است. ' + stamp + '. تیترهای مهم: ' + top.join('. ')) });
+      say: sayFix('با درود، اینجا رسانه ایراناست. ' + stamp + '. تیترهای مهم: ' + top.join('. ')) });
     var rot = ['news', 'prince', 'sum'];
     stories.forEach(function (a, n) {
       var t = txt(a.querySelector('h3')), b = txt(a.querySelector('p'));
