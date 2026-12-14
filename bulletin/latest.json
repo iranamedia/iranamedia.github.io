@@ -1,5 +1,5 @@
 {
- "stamp": "ساعت ۱۰ به وقت تهران، دوشنبه ۲۳ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۱۱ به وقت تهران، دوشنبه ۲۳ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "هه‌نگاو: دو زندانی سیاسی محکوم به اعدام در یزد ۸۰ ضربه شلاق خوردند",
@@ -14,27 +14,35 @@
    "body": "به گزارش هه‌نگاو، سپاه پاسداران انقلاب اسلامی در یورش‌هایی در باغ‌ملک در استان خوزستان شش تن را بازداشت کرده است که دو تن از آنان کودک‌اند. این سازمان مدافع حقوق بشر از سرنوشت و جای نگهداری بازداشت‌شدگان آگاهی نداده است. همچنین به گزارش هه‌نگاو، حسین آزادی در میاندوآب بازداشت شده و سجاد مرادپور در تهران با خشونت بازداشت شده است."
   },
   {
-   "title": "هه‌نگاو: اجرای حکم حبس ۸ سال زندان سامان قربانی در مهاباد",
-   "body": "سامان قربانی یکشنبه ۲۲ آذر در مهاباد برای گذراندن حکم حبس ۸ سال زندان به زندان رفت. در اردکان نیز محمدصالح محمدی به ۱۰ سال زندان محکوم شده است."
-  },
-  {
    "title": "هه‌نگاو: اعدام دو زندانی در زندان مرکزی ساری",
    "body": "ناصر حبیبی ۵۰ ساله و رحیم جعفریان ۵۶ ساله، هر دو از بابل، سحرگاه چهارشنبه ۱۸ آذر به اتهام جرایم مرتبط با مواد مخدر در زندان مرکزی ساری به دست جمهوری اسلامی اعدام شدند؛ رسانه‌های دولتی و قوه قضاییه جمهوری اسلامی این اعدام‌ها را اعلام نکرده‌اند."
-  },
-  {
-   "title": "هه‌نگاو: یک کولبر در کوهستان‌های مرزی سقز جان باخت",
-   "body": "خالد حاجبی، کولبری که در کوهستان‌های مرزی سقز ناپدید شده بود، جان‌باخته پیدا شد."
   }
  ],
  "sources": [
-  {"name": "Hengaw – death-row prisoners flogged in Yazd", "url": "https://hengaw.org/en/content/news-general-2026-12-13-18436"},
-  {"name": "Hengaw – conscript shot dead in Rawansar", "url": "https://hengaw.org/en/content/news-state_killing-2026-12-13-18435"},
-  {"name": "Hengaw – six arrested in Bagh-e Malek", "url": "https://hengaw.org/en/content/news-detention-2026-12-13-18431"},
-  {"name": "Hengaw – arrest in Tehran", "url": "https://hengaw.org/en/content/news-detention-2026-12-13-18434"},
-  {"name": "Hengaw – arrest in Miandoab", "url": "https://hengaw.org/en/content/news-detention-2026-12-13-18433"},
-  {"name": "Hengaw – prison term in Mahabad", "url": "https://hengaw.org/en/content/news-sentences-2026-12-13-18432"},
-  {"name": "Hengaw – executions in Sari Central Prison", "url": "https://hengaw.org/en/content/news-execution-2026-12-12-18430"},
-  {"name": "Hengaw", "url": "https://hengaw.org/en"}
+  {
+   "name": "Hengaw – death-row prisoners flogged in Yazd",
+   "url": "https://hengaw.org/en/content/news-general-2026-12-13-18436"
+  },
+  {
+   "name": "Hengaw – conscript shot dead in Rawansar",
+   "url": "https://hengaw.org/en/content/news-state_killing-2026-12-13-18435"
+  },
+  {
+   "name": "Hengaw – six arrested in Bagh-e Malek",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-13-18431"
+  },
+  {
+   "name": "Hengaw – arrest in Tehran",
+   "url": "https://hengaw.org/en/content/news-detention-2026-12-13-18434"
+  },
+  {
+   "name": "Hengaw – executions in Sari Central Prison",
+   "url": "https://hengaw.org/en/content/news-execution-2026-12-12-18430"
+  },
+  {
+   "name": "Hengaw",
+   "url": "https://hengaw.org/en"
+  }
  ],
  "say": {
   "کاوه عربیان": "کاوه‌یِ عَرَبیان",
