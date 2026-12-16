@@ -2,6 +2,15 @@
 "note": "نشانی عکس‌های رویداد؛ چهره‌ها هنگام کاربرد تار می‌شوند",
 "posts": [
 {
+"channel": "kurdpaagency",
+"source": "کُردپا",
+"id": 40033,
+"url": "https://t.me/kurdpaagency/40033",
+"time": "2026-12-16T02:38:18+00:00",
+"img": "https://cdn4.telesco.pe/file/PvMPjRP4qpOq_0hqFsUDWcx6sMGKLt-ilPuu83sjr90VI5rOOiCMmqXQGborLHM9UKYjUOGQtIahlU1xQl6HECr-xfMgWMIdpClFpBE5v1wu8ml_y5ug1RVS69fDedv554-sdhLKIU9y4qXWtR1FVWn8UZtU_qLblfBVdih2ZWTfomf01UXKAKNxTSP7Y2qWCr80od-2uzAx1fWMiMB7W0om5Axqva-z5JkATt7B22Yz8KQ4L1_FGYy2KnGoO3K9Vq9o0aAiw05FhZ5RBo7OWU4rGRdw8n_neLLEyhd94x_YHsDKwUVCKINJhAqcNVidMbXouJCUcEERAkzC_62TWA",
+"text": "نکات مهم امنیتی که هنگام استفاده از Chatgpt باید بدانید\n \nبرای محافظت از چت‌های خصوصی خود در ChatGPT، به این نکات امنیتی توجه کنید:\n\n۱. فعال کردن تایید هویت دو مرحله‌ای\nبرای فعال کردن سیستم تایید هویت دو مرحله‌ای روی نشانه کاربری‌تان بزنید و Settings را انتخاب کنید. سپس Security را زده و در مقابل Multi-factor authentication، روی Enable کلیک کنید. حالا روی گوشی‌تان یک اپلیکیشن آتنتیکیتور، ترجیحاً Google Authenticator، را باز کنید و بعد از اسکن کردن کد QR و طی کردن مراحل فعال سازی، کد شش‌رقمی که به شما نشان داده می‌شود را در این صفحه وارد کنید و Continue را بزنید. در مرحله بعد، کدی که مشاهده میکنید را در جایی امن ذخیره کنید تا در صورت عدم دسترسی به گوشی برای ورود به اکانت از آن استفاده کنید.\n\n"
+},
+{
 "channel": "hranews",
 "source": "هرانا",
 "id": 118083,
@@ -279,42 +288,6 @@
 "time": "2026-12-14T15:24:23+00:00",
 "img": "https://cdn1.telesco.pe/file/ZyuvRFMyrv88JmnxJZU3S84SLG1vX65chnIuBFGd5W1k9--rpcbtIq4hAAFVpbFeSsW9uCWquG_KK3ihnPUTsqf4gAeinMSpCX7lOpPg91lFUDFORH7ft1rzfrPPi8Mer2mcEI04VGyJdNFZ-ZivluHg7o-C5xZHBMLQi2DOv20LH0yI_0cGqPSYGw5lA8riAQN3CV6biFpqFgQ3dHl1GK-5jzOyer4WrOcY5bzh48geWjhrsr1xvHJiYq2uHL5BiJZK0YTFzSBkKjog1MELSvIl13W7FfcX9YjOSVLJ0T9k5zivKg6fJaOUbRF1xMG8AerqHDTkVKPrzCFpiPAg7w.jpg",
 "text": "مرضیه (گلشن) فتحی، فعال مدنی، روز یکشنبه ۲۲ آذرماه، از مهدی کوچک‌زاده، نماینده تهران در مجلس شورای اسلامی، به دادسرای عمومی و انقلاب تهران شکایت کرد. خانم فتحی با انتشار تصویر شکایت‌نامه خود، اظهارات اخیر این نماینده مجلس در خصوص صدور گواهینامه موتورسیکلت برای زنان را مصداق #تحقیر_جنسیتی و تعرض به کرامت و حیثیت زنان دانست. وی با استناد به ماده ۶۰۸ قانون مجازات اسلامی، خواستار رسیدگی قضایی و تعقیب کیفری کوچک‌زاده در صورت احراز وقوع جرم شد.\n\nمهدی کوچک‌زاده پیشتر در واکنش به اظهارات محمدباقر قالیباف، رئیس مجلس، مبنی بر ضرورت صدور گواهینامه موتورسیکلت برای زنان، با ادبیاتی توهین‌آمیز با به رسمیت شناختن این حق مخالفت کرده و آن را زمینه‌ساز گسترش آنچه وی «فسق و فجور و گناه» خوانده بود، دانسته است."
-},
-{
-"channel": "hranews",
-"source": "هرانا",
-"id": 118041,
-"url": "https://t.me/hranews/118041",
-"time": "2026-12-14T14:53:56+00:00",
-"img": "https://cdn1.telesco.pe/file/Fb5N7u9EOipxuBaauDltl_SX5JRtvj4VYxK_sSxUlm4iGQh0msJYKc0TcVunu_ae5UbhIvbrOZTQvfcirND-bSx4vD_2D86AEMlEKsQZNmPd2BSAhI0UOzZHueDaHgnXKQRRmWEeOQC2ehmuu2k6szuqDKhfxm1MWeuMcQ29CPksKa9uhDRuaC-wcia7WeJmwPHC0mY_T4jeqQmKi5VZKYDWFyrh-u6RiQbgOQiT9W1AopTIdJVC4Az8mBIYd9pi37dOAIpzBldVp7rBupcGCzCJWkjsPtpk28bghmlEjI0hG9clnFUf_fOcSOMRdBFlQ-vnZjOPlOLZjtknb82-HQ.jpg",
-"text": "امروز دوشنبه و در ادامه تجمعات بازنشستگان مخابرات؛ تعدادی از این بازنشستگان در تهران #تجمع اعتراضی برگزار کرده و خواستار رسیدگی به مطالبات خود شدند.\n\n↘️ \n@hranews_bot تماس ✉️ -  @Hranews  کانال هرانا 🆑"
-},
-{
-"channel": "hranews",
-"source": "هرانا",
-"id": 118040,
-"url": "https://t.me/hranews/118040",
-"time": "2026-12-14T14:38:08+00:00",
-"img": "https://cdn1.telesco.pe/file/oJXSerDebXQ6a2xOiQhi6SpYO_ckGqIXNuxLFGdSqGmuEY8czBojmVmvqy4_snX2fbFyjcqktm55nWh1RR6IX2tcn_0aNwR_I4lYSJgde1X2WXtYSFKaJO-xqwIwbA66edZRwkHrnD1ob1T9P-we3uIc4TGn13C79akPSsBch8IE60W8WJ8EfaeQszLKOSiGRAYzOJ7VsyboGNtAvWjVhLXlkXqSzGG4MJgWMnUSI0L4LeVBPOIzAFw5RuOcgcRHMIl87qnZDBMT6ah10GkUQ_HV7GUZonI7HS7foZuwOza5vAq_5MnORJZ-UWTn-KJ1jSh5Y7KkFh6EcZ_i29e8Yg.jpg",
-"text": "نسیم غلامی سیمیاری از زندان اوین آزاد شد\n\n❗️❗️❗️❗️❗️ – روز جاری، نسیم غلامی سیمیاری، زندانی سیاسی با پایان دوران حبس خود از زندان اوین آزاد شد.\n\nبه گزارش خبرگزاری هرانا، ارگان خبری مجموعه فعالان حقوق بشر در ایران، نسیم غلامی سیمیاری آزاد شد.\n\nبر اساس اطلاعات دریافتی هرانا، آزادی خانم غلامی سیمیاری، امروز دوشنبه ۲۳ آذرماه، پس از اتمام دوران محکومیت وی از زندان اوین صورت گرفته است.\n\nادامه مطلب\n\n#نسیم_غلامی_سیمیاری\n\n↘️ \n@hranews_bot تماس ✉️ -  @Hranews  کانال هرانا 🆑"
-},
-{
-"channel": "kurdpaagency",
-"source": "کُردپا",
-"id": 40029,
-"url": "https://t.me/kurdpaagency/40029",
-"time": "2026-12-14T14:32:33+00:00",
-"img": "https://cdn4.telesco.pe/file/X0t9Tay9eodtaYR1AYHnXD2oY0wbSSzsmMwkKJrquDJqCY-8c-fOeFJcZR0y5voSE54Ux-jEybMfFgytf1uh7WroVCn3yV6UsvsWyNTfC-d95g7eIjX5RrIW8cIA_RktxVL0YbM0QT5bupwG9WW2bBeJetrNzkoIzaza9nIygeHgmddCD34cwG_4ztkZecqvxQ5Z23OWqrV9tOhOi4vgUpFq70C9scie5uh9MLf-G9eAGglsKcy-UKuqTdFXAFH_4bMzRmkYeDdyU4nL61lkgxd-CQxtiQYX-G5pjOPXwlaNB0OPKVB5g8V21Te00ITvMEbHRCiHva7ND7IfUQDgFg.jpg",
-"text": "میاندوآب؛ \n۱۴۱ روز بازداشت خودسرانه و بی‌خبری از سرنوشت نیما رسول‌زاده\nمحروم از حق وکیل، ملاقات و تماس \n\n۲۳ آذر ١٤٠٥؛ با گذشت ۱۴۱ روز از زمان بازداشت خودسرانه «نیما رسول‌زاده»، جوان کورد اهل میاندوآب و انتقال او به یکی از بازداشتگاه‌های امنیتی ارومیه، همچنان هیچ اطلاعی از سرنوشت او در دسترس نیست و او از حقوق اولیه دسترسی به وکیل و حق ملاقات و تماس با خانواده محروم است. این وضعیت بی‌خبری مطلق نگرانی شدید خانواده از جان و سرنوشت او را به دنبال داشته است.\n\nkurdpa.net/fa/news/2026-12-14-61862\n\n🆔: @kurdpaagency"
-},
-{
-"channel": "hranews",
-"source": "هرانا",
-"id": 118039,
-"url": "https://t.me/hranews/118039",
-"time": "2026-12-14T14:23:34+00:00",
-"img": "https://cdn1.telesco.pe/file/ITYqBNgFMcx71gFuCQPyXw6sCmFPFXwKRyjCyFJv8iDUHhuNlIeF-IBvdSHXTzlD4CzCw5cxlVc07BLum7crMe_qxm2u1GHleWeLmWiiCnqx0O569jHeZpqSccgEevXe73Ow9SwJ1NfmgoV_lSagT9m8oDJViodJv8Njq0f8pRTjtyfhcjbao3sa6MbsbtVAzxUdM-7XBDGjCAnBzKA3d8qG2WLGLvyMbQUu7-4W4UnLxm1YKa9QHj8qNFkwdAYrUVDi7aowQ-WcbtCpuctFfBnnjhLZ__SXuGQvsQrjjwe-pWcmClZkiNEEUhQn0hRV3QZLypTiCQhz8InWCSnI9w.jpg",
-"text": "دبیر اجرایی خانه کارگر ساوه از کمبود پزشکان متخصص و فوق‌تخصص در بیمارستان تأمین اجتماعی این شهرستان و نبود دستگاه ام‌آر‌آی در بیمارستان شهید چمران خبر داد. داوود میرزایی اعلام کرد که به دلیل کمبود امکانات درمانی کارگران و بازنشستگان ساوه و زرندیه برای دریافت برخی خدمات درمانی ناچار به مراجعه به شهرهای دیگر از جمله قم و تهران هستند و یا باید هزینه‌های سنگین در مراکز خصوصی پرداخت کنند.\n\nبه گفته وی، #کمبود_پزشک در بخش‌های تخصصی و رادیولوژی و سونوگرافی، دسترسی جامعه کارگری به خدمات درمانی را با دشواری مواجه کرده است.\n\n↘️ \n@hranews_bot تماس ✉️ -  @Hranews  کانال هرانا 🆑"
 }
 ]
 }
