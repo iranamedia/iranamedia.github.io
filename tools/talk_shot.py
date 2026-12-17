@@ -35,4 +35,10 @@ if not vids:
 out = os.path.join(tv.TALK_DIR, f"talk_{i:02d}.mp4")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vids[-1], "-vf", f"fps=25,scale={tv.W}:{tv.H},setsar=1",
                 *tv.ENC, "-an", out], check=True)
+if tv.AN(shot["voice"]) == "firoozeh":                 # لب و دهان فیروزه همان عکس خودش (tools/lips.py)
+    fixed = out[:-4] + "_lips.mp4"
+    r = subprocess.run([sys.executable, os.path.join(HERE, "tools", "lips.py"), out, photo, fixed]
+                       + (["--silent"] if shot.get("silent") else []))
+    if r.returncode == 0 and os.path.exists(fixed):
+        os.replace(fixed, out)
 print(f"shot {i} ({shot['voice']}, {shot['on_cam']:.1f}s): {time.time() - t0:.0f} ثانیه → {out}", flush=True)
