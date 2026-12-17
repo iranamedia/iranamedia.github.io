@@ -62,6 +62,8 @@ def synth(seconds, out):
 
     def add(sig, at, pan=0.0):
         i = int(at * SR)
+        if i >= n:
+            return
         j = min(n, i + len(sig))
         L[i:j] += sig[:j - i] * (1 - max(0, pan))
         R[i:j] += sig[:j - i] * (1 + min(0, pan))
