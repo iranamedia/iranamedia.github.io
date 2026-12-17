@@ -18,7 +18,8 @@
     [/ضرب\s*[\u200c]?\s*و\s*[\u200c]?\s*شتم/g, 'ضَرب و شَتم'],
     [/زرتشت\s+احمدی\s+راغب/g, 'زَرتُشتِ احمدیِ راغب'],
     [/احمدی\s+راغب/g, 'احمدیِ راغب'],
-    [/حال[\u200c\s]?وش/g, 'حال‌وَش']
+    [/حال[\u200c\s]?وش/g, 'حال‌وَش'],
+    [/رسانه/g, 'رِسانه']
   ];
   function sayFix(t) { SAY_FIX.forEach(function (r) { t = t.replace(r[0], r[1]); }); return t; }
   function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
