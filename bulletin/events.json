@@ -313,7 +313,7 @@
 "id": 40033,
 "url": "https://t.me/kurdpaagency/40033",
 "time": "2026-12-16T02:38:18+00:00",
-"img": "https://cdn4.telesco.pe/file/PvMPjRP4qpOq_0hqFsUDWcx6sMGKLt-ilPuu83sjr90VI5rOOiCMmqXQGborLHM9UKYjUOGQtIahlU1xQl6HECr-xfMgWMIdpClFpBE5v1wu8ml_y5ug1RVS69fDedv554-sdhLKIU9y4qXWtR1FVWn8UZtU_qLblfBVdih2ZWTfomf01UXKAKNxTSP7Y2qWCr80od-2uzAx1fWMiMB7W0om5Axqva-z5JkATt7B22Yz8KQ4L1_FGYy2KnGoO3K9Vq9o0aAiw05FhZ5RBo7OWU4rGRdw8n_neLLEyhd94x_YHsDKwUVCKINJhAqcNVidMbXouJCUcEERAkzC_62TWA",
+"img": "https://cdn4.telesco.pe/file/bJUqP8cQhK_DHU1N8Bzk9XnqhwIO5RN1pUEFuGviZnZNgWTOiF0CleCULAuFvrL8JdCt9lJeAww0iNazbxAKfJc0ettDbnlgt2V828ysBhRQ1zjQjTwjPJrxJr80BkHb9G4F0li7HbQ8MqtCUpiiSKtDbelzrXGIF1IXSqoYW-1ThVPkVH8xRdyjnoeThAAr0TQxnBrMMHHK-ndvPwlFIU5CJJRKcAH1gYJN2xsBkpbBWvZ5Q1ssH5Az3I37g9gTOQfL1u3NtUM_7g_DKws14UymwxnLlB0rNgz-s-fxwJumRW-xTBo5RwKKMCI27MruTHdfmGt-ON8Gra5sGlbL8g",
 "text": "نکات مهم امنیتی که هنگام استفاده از Chatgpt باید بدانید\n \nبرای محافظت از چت‌های خصوصی خود در ChatGPT، به این نکات امنیتی توجه کنید:\n\n۱. فعال کردن تایید هویت دو مرحله‌ای\nبرای فعال کردن سیستم تایید هویت دو مرحله‌ای روی نشانه کاربری‌تان بزنید و Settings را انتخاب کنید. سپس Security را زده و در مقابل Multi-factor authentication، روی Enable کلیک کنید. حالا روی گوشی‌تان یک اپلیکیشن آتنتیکیتور، ترجیحاً Google Authenticator، را باز کنید و بعد از اسکن کردن کد QR و طی کردن مراحل فعال سازی، کد شش‌رقمی که به شما نشان داده می‌شود را در این صفحه وارد کنید و Continue را بزنید. در مرحله بعد، کدی که مشاهده میکنید را در جایی امن ذخیره کنید تا در صورت عدم دسترسی به گوشی برای ورود به اکانت از آن استفاده کنید.\n\n"
 },
 {
@@ -405,15 +405,6 @@
 "time": "2026-12-15T15:41:07+00:00",
 "img": "https://cdn1.telesco.pe/file/HkYqT_2dEFVNo6MmZQGAzqhVKlTEHSObwYcilpSXfAosDKuOb6vPyNmdCycKGGFKUBkEh2KvRoQu92T7us9QfTx28oBGsjkLBON_5ZgsL8BhURnplowBPfn_GHBeZK0Flw2xHoMaZo6NYMaj64pxy9Vo8I4sCxznYCZpvc_053m9sv0ttdlblr95rRf026pTnta_6nak_dwdhCz7ROJANkE_9zMIgXXKw36YV5MuX1twF66ftkVITCfW0PQkAlgr2UkcAdPPzdyxjd-ct5wci1-RfwPIeK6Scr0jQHl4lkhF1s38paa9H4vbumCt_taqcp7DEsBz2CPBb62T4PmrhA.jpg",
 "text": "جعفر شهامت، مدیرکل راهداری و حمل‌ونقل جاده‌ای خراسان رضوی، اعلام کرد بر اساس آمار پزشکی قانونی، طی هشت ماه نخست سال جاری ۵۸۷ نفر در حوادث رانندگی برون‌شهری و جاده‌ای این استان جان باخته‌اند.\n\n به گفته وی، حوادث رانندگی در راه‌های روستایی و فرعی استان نسبت به مدت مشابه سال گذشته افزایش یافته و ۲۲ درصد روستاهای بالای ۲۰ خانوار همچنان از راه آسفالته محروم هستند.\n\n#تصادفات\n\n↘️ \n@hranews_bot تماس ✉️ -  @Hranews  کانال هرانا 🆑"
-},
-{
-"channel": "hranews",
-"source": "هرانا",
-"id": 118068,
-"url": "https://t.me/hranews/118068",
-"time": "2026-12-15T15:04:37+00:00",
-"img": "https://cdn1.telesco.pe/file/DAO91b1UXY8LpSBS-J_BfKezOj4SAc9p5CNZvsfxxG7LqUWrHNm4lvhW6AQKyfpj1Z9ZJlWZchnEnSj7kKwTBG9f4cXbOur98XEVwH_ct48tThKTZ4agQBzD7p1F-VooTfGuUYVlgfcxOQndTBW3iQeulZgmC6DyJ4DuxIN53xXfFu2baArpB_PjB10_IAVp9XwjcyDp5prq8ZVE4Sq9kqyrYwl5tPkNNzR4ipKbtnwxBFNAkO2XKdvxraIFb3idXJMkSvEU58p8BIeRmx9CIg1E6r8IFWluQ-pUwkPor7tnAHKqcQdX-IGyqjG2GubF-wcxsZhKHaxqf0qIYkxDZw.jpg",
-"text": "سمیرا صفا، همسر خسرو علیکردی به اداره اطلاعات مشهد احضار شد\n\n❗️❗️❗️❗️❗️– سمیرا صفا، همسر خسرو علیکردی، وکیل دادگستری و مدافع حقوق بشر جان‌باخته، به اداره اطلاعات مشهد احضار شد.\n\nبه گزارش خبرگزاری هرانا، ارگان خبری مجموعه فعالان حقوق بشر در ایران، سمیرا صفا به اداره اطلاعات احضار شد.\n\nیک منبع نزدیک به خانواده علیکردی ضمن تأیید این خبر به هرانا گفت: «روز گذشته، دوشنبه ۲۳ آذرماه، خانم صفا طی تماس تلفنی به اداره اطلاعات مشهد احضار شد. این احضار به دلیل دعوت از شهروندان برای روشن کردن شمع به مناسبت نخستین سالگرد جان‌باختن خسرو علیکردی صورت گرفته است.»\n\nادامه مطلب\n\n#سمیرا_صفا #خسرو_علیکردی\n\n↘️ \n@hranews_bot تماس ✉️ -  @Hranews  کانال هرانا 🆑"
 }
 ]
 }
