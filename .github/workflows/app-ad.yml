@@ -64,6 +64,18 @@ jobs:
           دریافت: https://iranamedia.github.io/irana.apk
           (اندروید · آیفون: تارنما را در Safari به صفحه‌ی خانه بیفزایید)"
           kb='{"inline_keyboard":[[{"text":"📱 دریافت اپ ایرانا","url":"https://iranamedia.github.io/irana.apk"}],[{"text":"🌐 تارنمای ایرانا","url":"https://iranamedia.github.io/"}]]}'
+          # آگهی‌های پیشین اپ در کانال برداشته می‌شوند (تنها پست‌هایی که با «📱 اپ رسانه ایرانا» آغاز می‌شوند)
+          python3 - <<'PY'
+          import json, os, re, urllib.parse, urllib.request
+          ch = os.environ["CHANNEL"].lstrip("@")
+          page = urllib.request.urlopen(urllib.request.Request(f"https://t.me/s/{ch}?q=irana.apk", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "replace")
+          for block in re.split(r'(?=<div class="tgme_widget_message_wrap)', page)[1:]:
+              m = re.search(r'data-post="[^/"]+/(\d+)"', block)
+              if m and "اپ رسانه ایرانا" in block and "tgme_widget_message_video" in block:
+                  q = urllib.parse.urlencode({"chat_id": os.environ["CHANNEL"], "message_id": m.group(1)}).encode()
+                  r = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TOKEN']}/deleteMessage", data=q, timeout=30))
+                  print("آگهی پیشین", m.group(1), "برداشته شد" if r.get("ok") else r)
+          PY
           curl -sS --form-string chat_id="$CHANNEL" -F "video=@$v" -F supports_streaming=true -F width=1080 -F height=1920 \
             --form-string caption="$cap" --form-string reply_markup="$kb" \
-            "https://api.telegram.org/bot$TOKEN/sendVideo" | python3 -c "import json,sys;d=json.load(sys.stdin);print('ok' if d.get('ok') else d)"
+            "https://api.telegram.org/bot$TOKEN/sendVideo" | python3 -c "import json,sys;d=json.load(sys.stdin);print('ok', d['result']['message_id']) if d.get('ok') else print(d)"
