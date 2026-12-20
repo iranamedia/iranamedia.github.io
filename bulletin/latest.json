@@ -1,5 +1,5 @@
 {
- "stamp": "ساعت ۲۱ به وقت تهران، یکشنبه ۲۹ آذر سال ۲۵۸۵",
+ "stamp": "ساعت ۲۲ به وقت تهران، یکشنبه ۲۹ آذر سال ۲۵۸۵",
  "items": [
   {
    "title": "انفجار خودرو در صفادشت: یک کارشناس فناوری و راننده‌اش کشته شدند",
@@ -24,8 +24,17 @@
   "برازنده": "بَرازَنده"
  },
  "sources": [
-  {"name": "خبرگزاری فرانسه (AFP)", "url": "https://www.24newshd.tv/20-Dec-2026/iran-local-media-label-explosion-near-tehran-assassination"},
-  {"name": "هه‌نگاو", "url": "https://hengaw.org/en/content/news-general-2026-12-20-18483"},
-  {"name": "صدای آمریکا", "url": "https://ir.voanews.com/a/iranian-composer-jahanbakhsh-pazuki-dies/8237651.html"}
+  {
+   "name": "خبرگزاری فرانسه (AFP)",
+   "url": "https://www.24newshd.tv/20-Dec-2026/iran-local-media-label-explosion-near-tehran-assassination"
+  },
+  {
+   "name": "هه‌نگاو",
+   "url": "https://hengaw.org/en/content/news-general-2026-12-20-18483"
+  },
+  {
+   "name": "صدای آمریکا",
+   "url": "https://ir.voanews.com/a/iranian-composer-jahanbakhsh-pazuki-dies/8237651.html"
+  }
  ]
 }
