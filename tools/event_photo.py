@@ -197,10 +197,11 @@ def _pick(item, label=""):
     for c in bot_candidates():                        # ۱. ربات (گزینش خود رسانه): آستانه‌ی پایین‌تر
         sp, sw = _score(lead, lead_places, c["text"])
         s = sp * 6 + sw
-        bare = not c["text"].strip() and _age_h(c["time"]) <= 12    # بی‌نوشته: تنها تا ۱۲ ساعت، برای خبر نخست همان هنگام
-        if c["path"] in _USED:
+        if c["path"] in _USED or not c["text"].strip():   # بی‌نوشته هرگز: نگاره‌ی نابجا بدترین نادرستی است
             continue
-        if (sp or sw >= 3 or bare) and (best is None or (s, c["time"]) > best[0]):
+        ct = tokens(c["text"])
+        whole = bool(ct) and len(ct) <= 4 and ct <= tokens(lead)   # نوشته‌ی کوتاه (مانند نام کس): همه‌اش در خبر باشد
+        if (sp or sw >= 3 or whole) and (best is None or (s, c["time"]) > best[0]):
             best = ((s, c["time"]), c)
     if best:
         c = best[1]

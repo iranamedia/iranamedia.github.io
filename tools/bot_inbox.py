@@ -93,6 +93,22 @@ for u in updates:
     if not media and m.get("photo"):
         media, ext = m["photo"][-1], ".jpg"
     if not media:
+        txt = (m.get("text") or "").strip()
+        if txt and not txt.startswith("/"):           # نوشته برای نگاره‌های بی‌نوشته: پاسخ به همان نگاره، یا تا ۲ ساعت پس از آن
+            rid = (m.get("reply_to_message") or {}).get("message_id")
+            now = datetime.datetime.now(datetime.timezone.utc)
+            def fresh(f):
+                try:
+                    return (now - datetime.datetime.fromisoformat(f["received"])).total_seconds() < 7200
+                except Exception:
+                    return False
+            hit = [f for f in state["files"] if f.get("kind") == "event" and
+                   ((rid and f.get("msg") == rid) or (not rid and not f.get("caption") and fresh(f)))]
+            for f in hit:
+                f["caption"] = txt
+            if hit:
+                print("نوشته برای", len(hit), "نگاره")
+                api("sendMessage", chat_id=m["chat"]["id"], text=f"✅ نوشته‌ی «{txt}» برای {len(hit)} نگاره گذاشته شد؛ تنها روی خبری می‌آید که با این نوشته بخواند.")
         continue
     if media.get("file_size", 0) > 20 * 1024 * 1024:
         fo = m.get("forward_origin") or {}
@@ -114,8 +130,20 @@ for u in updates:
     where = DIR if prince else EV_DIR
     os.makedirs(where, exist_ok=True)
     urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", os.path.join(where, name))
+    cap = m.get("caption", "")
+    grp = m.get("media_group_id")
+    groups = state.setdefault("groups", {})
+    if grp and cap:                                   # آلبوم: نوشته روی یکی است، برای همه
+        groups[grp] = cap
+        for f in state["files"]:
+            if f.get("group") == grp and not f.get("caption"):
+                f["caption"] = cap
+    elif grp and not cap:
+        cap = groups.get(grp, "")
     meta = {"file": name, "received": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-            "caption": m.get("caption", ""), "from_channel": fwd.get("username", "")}
+            "caption": cap, "from_channel": fwd.get("username", ""), "msg": m["message_id"]}
+    if grp:
+        meta["group"] = grp
     if not prince:
         meta["kind"], meta["source"] = "event", fwd.get("title", "")
         if ext == ".mp4":                             # از ویدیوی رویداد، یک نما برای سرنما
@@ -131,8 +159,12 @@ for u in updates:
         meta["start"], meta["end"] = seconds(r.group(1)), seconds(r.group(2))
     state["files"].append(meta)
     print("گرفته شد:", name, media.get("duration", ""), "ثانیه")
+    if not prince and not cap and grp and any(f.get("group") == grp for f in state["files"][:-1]):
+        continue                                      # آلبوم: یک پرسش برای همه بس است
     api("sendMessage", chat_id=m["chat"]["id"], text=(f"گرفته شد ✅ {name} — شهریار ایران؛ در نخستین برنامه‌ی سیمای ۸ یا ۲۰ به کار می‌رود." if prince else
-        f"گرفته شد ✅ {name} — عکس رویداد؛ تا ۳۶ ساعت، سرنمای خبر نخستی می‌شود که با نوشته‌ی آن بخواند. "
-        "اگر از شهریار ایران است، با نوشته‌ی «شهریار ایران» دوباره بفرستید."))
+        (f"گرفته شد ✅ {name} — تنها روی خبری می‌آید که با نوشته‌ی «{cap}» بخواند (تا ۳۶ ساعت)." if cap else
+         f"گرفته شد {name} — اما بی‌نوشته است و به کار نمی‌رود ⚠️\n"
+         "این نگاره برای کدام رخداد است؟ نام کس یا رخداد را بنویسید (مانند «جهانبخش پازوکی»)؛ "
+         "پاسخ به همین پیام، یا یک پیام نوشتاری تا ۲ ساعت دیگر، برای همه‌ی نگاره‌های بی‌نوشته‌ی این دسته به کار می‌رود.")))
 state["allowed"] = sorted(allowed)
 json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
