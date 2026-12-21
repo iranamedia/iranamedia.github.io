@@ -1,0 +1,28 @@
+name: برداشتن پست‌های نادرست
+on:
+  workflow_dispatch:
+    inputs:
+      tg_window: {description: "تلگرام: بازه‌ی زمانی پست‌های ویدیویی «آغاز پایان» (ISO UTC)", default: ""}
+      tg_ids: {description: "تلگرام: شماره‌ی پست‌ها", default: ""}
+      fb: {description: "فیسبوک: شناسه‌ها", default: ""}
+      ig: {description: "اینستاگرام: شناسه‌ها", default: ""}
+      yt: {description: "یوتیوب: شناسه‌ها", default: ""}
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/remove_posts.py
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: ${{ secrets.TELEGRAM_CHANNEL || '@IranaMediaNews' }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TG_WINDOW: ${{ inputs.tg_window }}
+          TG_IDS: ${{ inputs.tg_ids }}
+          FB_IDS: ${{ inputs.fb }}
+          IG_IDS: ${{ inputs.ig }}
+          YT_IDS: ${{ inputs.yt }}
