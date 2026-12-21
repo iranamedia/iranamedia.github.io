@@ -33,14 +33,14 @@ def is_shahbanu(it):
 
 
 def royal_order(items):
-    """پیام شهبانو و پیام شهریار ایران با هم: نخست پیام شهبانو، سپس پیام شهریار ایران."""
+    """پیام شهریار ایران و پیام شهبانو با هم: نخست پیام شهریار ایران (گوینده‌ی زن)، درست پس از آن پیام شهبانو (گوینده‌ی مرد)."""
     k = next((i for i, it in enumerate(items) if is_prince(it)), None)
     sb = [it for it in items if is_shahbanu(it)]
     if k is None or not sb:
         return items
     rest = [it for it in items if not is_shahbanu(it)]
     k = next(i for i, it in enumerate(rest) if is_prince(it))
-    return rest[:k] + sb[:1] + rest[k:] + sb[1:]
+    return rest[:k + 1] + sb[:1] + rest[k + 1:] + sb[1:]
 
 
 def is_prince(it):

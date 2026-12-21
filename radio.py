@@ -192,6 +192,33 @@ def opening(b):
     return f"{hi}. {spoken_time(b['stamp'])}.\n\n" + ".\n\n".join(heads) + "."
 
 
+SHAHBANU = re.compile(r"شهبانو|فرح\s*پهلوی")
+
+
+def head_voices(b):
+    """گوینده‌ی هر تیتر سرآغاز: همه با گوینده‌ی مرد؛ مگر پیام شهریار ایران و پس از آن پیام شهبانو،
+    که در سرآغاز هم مانند خود خبرها، نخست را گوینده‌ی زن و دومی را گوینده‌ی مرد می‌خواند."""
+    its = b["items"][:HEADLINES]
+    if len(its) > 1 and PRINCE.search(its[0].get("title", "")) and SHAHBANU.search(its[1].get("title", "")):
+        return ["woman" if n % 2 == 0 else "man" for n in range(len(its))]
+    return ["man"] * len(its)
+
+
+def opening_parts(b):
+    """سرآغاز به تکه‌های هم‌گوینده: [(گوینده، متن)]؛ نخستین تکه همیشه درود و زمان با گوینده‌ی مرد."""
+    text = opening(b)
+    greet, *heads = text.split("\n\n")
+    parts = [["man", greet]]
+    for v, h in zip(head_voices(b), heads):
+        if parts[-1][0] == v and len(parts) > 1:
+            parts[-1][1] += "\n\n" + h
+        else:
+            parts.append([v, h])
+    if len(parts) > 1 and parts[1][0] == "man":       # همه با یک گوینده: یک تکه، مانند پیش
+        return [("man", text)]
+    return [tuple(x) for x in parts]
+
+
 FULL = int(os.environ.get("RADIO_FULL", "1"))          # شمار خبرهای نخست که کامل خوانده می‌شوند
 BRIEF = int(os.environ.get("RADIO_BRIEF", "320"))      # بیشینه‌ی نویسه‌ی چکیده‌ی هر خبر دیگر
 
@@ -483,19 +510,34 @@ def main(src="bulletin/latest.json", dry=False, mode="all"):
         fail("missing secret: " + ", ".join(n for n, v in (("ELEVENLABS_API_KEY", API_KEY), ("TELEGRAM_BOT_TOKEN", BOT_TOKEN)) if not v))
     with tempfile.TemporaryDirectory() as d:
         P = lambda n: os.path.join(d, n)
-        print("tts head", tts(head, P("head.mp3")))
-        voice(P("head.mp3"), P("head.wav"))
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+        import cohost                                     # گوینده‌ی همراه: یکی در میان فیروزه و شارلوت
+        COHOST_VOICE = cohost.voice_id("firoozeh") if cohost.current(b) == "firoozeh" else ""
+        hp = opening_parts(b)
+        if len(hp) == 1:
+            print("tts head", tts(head, P("head.mp3")))
+            voice(P("head.mp3"), P("head.wav"))
+            greet = greet_end(head, P("head.wav"))
+        else:                                             # سرآغاز با دو گوینده (پیام شهریار ایران و پیام شهبانو)
+            silence(0.45, P("hgap.wav"))
+            pieces = []
+            for k, (who, txt) in enumerate(hp):
+                vid = (COHOST_VOICE or VOICE_ID_2) if who == "woman" else VOICE_ID
+                print("tts head", k, who, tts(txt, P(f"head{k}.mp3"), vid))
+                voice(P(f"head{k}.mp3"), P(f"head{k}.wav"))
+                pieces += ([P("hgap.wav")] if pieces else []) + [P(f"head{k}.wav")]
+            greet = round(2.0 + dur(P("head0.wav")), 2)   # درود و زمان: نخستین تکه (۲ ثانیه زیرآهنگ پیش از آن)
+            lst = P("head.txt")
+            open(lst, "w").write("".join(f"file '{x}'\n" for x in pieces))
+            ff("-f", "concat", "-safe", "0", "-i", lst, "-c:a", "pcm_s16le", P("head.wav"))
         over_bed(P("head.wav"), P("00_head.wav"))
         silence(GAP, P("gap.wav"))
-        seq, timeline = [P("00_head.wav")], [{"kind": "head", "voice": "man", "greet": greet_end(head, P("head.wav"))}]
+        seq, timeline = [P("00_head.wav")], [{"kind": "head", "voice": "man", "greet": greet}]
         sting = os.path.join(ASSETS, "sting.mp3")
         if os.path.exists(sting):
             norm(sting, P("01_sting.wav")); seq.append(P("01_sting.wav")); timeline.append({"kind": "sting"})
         story_parts = len(parts) - 1                      # واپسین بخش، سخن پایانی است
         clip = prince_clip(b)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
-        import cohost                                     # گوینده‌ی همراه: یکی در میان فیروزه و شارلوت
-        COHOST_VOICE = cohost.voice_id("firoozeh") if cohost.current(b) == "firoozeh" else ""
         print("گوینده‌ی همراه:", cohost.current(b), flush=True)
         for n, cs in enumerate(parts):
             if n: seq.append(P("gap.wav")); timeline.append({"kind": "gap"})

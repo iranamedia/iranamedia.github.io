@@ -55,8 +55,8 @@ def main(path, out, prince_path="bulletin/prince.json"):
         since = since or t
         hours = (t - since).total_seconds() / 3600
         saved = json.load(open(prince_path, encoding="utf-8")) if os.path.exists(prince_path) else {}
-        pair = len(items) > 1 and is_shahbanu(items[0]) and is_prince(items[1])   # پیام شهبانو و پس از آن پیام شهریار ایران: با هم
-        lead_it = items[1] if pair else items[0]
+        pair = len(items) > 1 and is_prince(items[0]) and is_shahbanu(items[1])   # پیام شهریار ایران و پس از آن پیام شهبانو: با هم
+        lead_it = items[0]
         limit = window(saved) if is_prince(lead_it) else MAX_HOURS
         m = re.search(r"ساعت\s*(\d+)", b.get("stamp", "").translate(FA))
         if is_prince(lead_it) and m and int(m.group(1)) % 24 in VOICED and saved and age_hours(saved) <= 12.5:
