@@ -20,6 +20,7 @@ if len(win) == 2:
     before = None
     for _ in range(40):
         st, page = call(f"https://t.me/s/{ch.lstrip('@')}" + (f"?before={before}" if before else ""))
+        print("t.me:", st, len(page), page[:120].replace("\n", " ") if st != 200 else "", flush=True)
         posts = re.findall(r'data-post="[^/"]+/(\d+)"(.*?)(?=data-post="|$)', page, re.S)
         if not posts:
             break
