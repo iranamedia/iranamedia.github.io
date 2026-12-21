@@ -16,7 +16,7 @@ jobs:
       - run: python3 tools/remove_posts.py
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHANNEL: ${{ secrets.TELEGRAM_CHANNEL || '@IranaMediaNews' }}
+          CHANNEL: "@IranaMediaNews"
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
