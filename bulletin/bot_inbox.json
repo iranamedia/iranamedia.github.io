@@ -1,5 +1,5 @@
 {
- "offset": 87008354,
+ "offset": 87008355,
  "allowed": [
   "f1ae14f58f8e1e0eda383094"
  ],
@@ -88,6 +88,16 @@
    "from_channel": "",
    "kind": "event",
    "source": ""
+  },
+  {
+   "file": "2026-12-21_30.jpg",
+   "received": "2026-12-21T04:54:28+00:00",
+   "caption": "شهبانو فرح پهلوی",
+   "from_channel": "",
+   "msg": 30,
+   "kind": "event",
+   "source": ""
   }
- ]
+ ],
+ "groups": {}
 }
