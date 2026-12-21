@@ -728,7 +728,7 @@ def thumb_picture(b, wide, shots, intro_len):
         except Exception as e:
             print("نگاره‌ی رویداد:", e, flush=True)
             return None
-    photos = prince_photos()
+    photos = prince_photos_for(b["items"][0]) or prince_photos()
     if photos:
         k = sum(map(ord, b.get("stamp", ""))) % len(photos)          # هر بخش، عکسی دیگر
         return Image.open(photos[k]).convert("RGB")
@@ -1074,6 +1074,46 @@ def prince_general(rank=0):
     return [out]
 
 
+def prince_photos_for(item):
+    """نگاره‌های همان پیام شهریار ایران: نگاره‌ای از assets/prince که نوشته‌اش (در bot_inbox.json) با این خبر بخواند؛
+    چند پیام در یک خبرنامه، هر یک نگاره‌ی خودش. [] اگر هیچ نوشته‌ای نخواند."""
+    try:
+        sys.path.insert(0, os.path.join(HERE, "tools"))
+        from event_photo import tokens
+        files = json.load(open(os.path.join(HERE, "bulletin", "bot_inbox.json"), encoding="utf-8")).get("files", [])
+    except Exception:
+        return []
+    want = tokens(item.get("title", "") + " " + item.get("body", ""))
+    best, score = [], 0
+    for meta in files:
+        f = meta.get("file", "")
+        if not f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) or not os.path.exists(os.path.join(PRINCE_DIR, f)):
+            continue
+        sc = len(want & tokens(meta.get("caption", "")))
+        if sc >= 4 and sc > score:
+            best, score = [f], sc
+        elif sc >= 4 and sc == score:
+            best.append(f)
+    outs = []
+    for k, name in enumerate(best[:4]):
+        out = os.path.join(OUT, f"prince_for_{abs(hash(item.get('title', ''))) % 10**6}_{k}.png")
+        if not os.path.exists(out):
+            from PIL import ImageFilter
+            im = Image.open(os.path.join(PRINCE_DIR, name)).convert("RGB")
+            bg = im.copy()
+            sc_ = max(W / bg.width, H / bg.height)
+            bg = bg.resize((int(bg.width * sc_) + 1, int(bg.height * sc_) + 1)).crop((0, 0, W, H))
+            bg = bg.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * 0.55))
+            sc_ = min(W / im.width, H / im.height)
+            fg = im.resize((int(im.width * sc_), int(im.height * sc_)), Image.LANCZOS)
+            bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+            bg.save(out)
+        outs.append(out)
+    if outs:
+        print("نگاره‌ی همان پیام شهریار ایران:", ", ".join(best[:4]), flush=True)
+    return outs
+
+
 def prince_photos(rank=0):
     """عکس‌های تازه‌ترین روزِ پوشه‌ی assets/prince (نام با تاریخ آغاز می‌شود، مانند 2026-11-07-frankfurt.jpeg)،
     به ترتیب نام، هر کدام در قاب ۱۶:۹. فایل‌های بدونِ تاریخ تنها هنگامی به کار می‌آیند که فایل تاریخ‌دار نباشد."""
@@ -1332,7 +1372,7 @@ def build():
                     except subprocess.CalledProcessError:
                         bv = None
                 rank = sum(1 for j in range(n) if PRINCE.search(b["items"][j]["title"]))   # چندمین خبر ایشان
-                pps = prince_photos(rank) if not bv and PRINCE.search(b["items"][n]["title"]) else []
+                pps = (prince_photos_for(b["items"][n]) or prince_photos(rank)) if not bv and PRINCE.search(b["items"][n]["title"]) else []
                 if pps:                                    # خبر شهریار ایران: عکس‌های ایشان یکی پس از دیگری، با حرکت آرام
                     slide_story(b, n, png, over_video=True, credit="عکس: حساب رسمی شهریار ایران")
                     pps = pps[:max(1, int(rest // 3))]     # هر عکس دست‌کم ۳ ثانیه

@@ -195,12 +195,23 @@ def opening(b):
 SHAHBANU = re.compile(r"شهبانو|فرح\s*پهلوی")
 
 
+def story_voices(b):
+    """گوینده‌ی هر خبر: یکی در میان (نخست زن)؛ خبری که «voice» دارد (man/woman) همان را دارد و پس از آن دوباره یکی در میان."""
+    out, prev = [], "man"
+    for it in b["items"]:
+        v = it.get("voice") if it.get("voice") in ("man", "woman") else ("woman" if prev == "man" else "man")
+        out.append(v)
+        prev = v
+    return out
+
+
 def head_voices(b):
     """گوینده‌ی هر تیتر سرآغاز: همه با گوینده‌ی مرد؛ مگر پیام شهریار ایران و پس از آن پیام شهبانو،
     که در سرآغاز هم مانند خود خبرها، نخست را گوینده‌ی زن و دومی را گوینده‌ی مرد می‌خواند."""
     its = b["items"][:HEADLINES]
-    if len(its) > 1 and PRINCE.search(its[0].get("title", "")) and SHAHBANU.search(its[1].get("title", "")):
-        return ["woman" if n % 2 == 0 else "man" for n in range(len(its))]
+    royal = any(SHAHBANU.search(x.get("title", "")) for x in its) and any(PRINCE.search(x.get("title", "")) for x in its)
+    if royal or any(x.get("voice") for x in its):
+        return story_voices(b)[:len(its)]
     return ["man"] * len(its)
 
 
@@ -210,11 +221,11 @@ def opening_parts(b):
     greet, *heads = text.split("\n\n")
     parts = [["man", greet]]
     for v, h in zip(head_voices(b), heads):
-        if parts[-1][0] == v and len(parts) > 1:
+        if parts[-1][0] == v:
             parts[-1][1] += "\n\n" + h
         else:
             parts.append([v, h])
-    if len(parts) > 1 and parts[1][0] == "man":       # همه با یک گوینده: یک تکه، مانند پیش
+    if len(parts) == 1:                               # همه با یک گوینده: یک تکه، مانند پیش
         return [("man", text)]
     return [tuple(x) for x in parts]
 
@@ -526,7 +537,7 @@ def main(src="bulletin/latest.json", dry=False, mode="all"):
                 print("tts head", k, who, tts(txt, P(f"head{k}.mp3"), vid))
                 voice(P(f"head{k}.mp3"), P(f"head{k}.wav"))
                 pieces += ([P("hgap.wav")] if pieces else []) + [P(f"head{k}.wav")]
-            greet = round(2.0 + dur(P("head0.wav")), 2)   # درود و زمان: نخستین تکه (۲ ثانیه زیرآهنگ پیش از آن)
+            greet = greet_end(hp[0][1], P("head0.wav")) if "\n\n" in hp[0][1] else round(2.0 + dur(P("head0.wav")), 2)   # پایان درود و زمان
             lst = P("head.txt")
             open(lst, "w").write("".join(f"file '{x}'\n" for x in pieces))
             ff("-f", "concat", "-safe", "0", "-i", lst, "-c:a", "pcm_s16le", P("head.wav"))
@@ -541,7 +552,8 @@ def main(src="bulletin/latest.json", dry=False, mode="all"):
         print("گوینده‌ی همراه:", cohost.current(b), flush=True)
         for n, cs in enumerate(parts):
             if n: seq.append(P("gap.wav")); timeline.append({"kind": "gap"})
-            who = "woman" if n % 2 == 0 else "man"      # دو گوینده، یکی در میان
+            sv = story_voices(b)                        # دو گوینده، یکی در میان (یا گوینده‌ی خواسته‌شده)؛ سخن پایانی: دیگری
+            who = sv[n] if n < len(sv) else ("woman" if sv and sv[-1] == "man" else "man")
             vid = (COHOST_VOICE or VOICE_ID_2) if who == "woman" else VOICE_ID
             for m, c in enumerate(cs):
                 f = f"b{n:02d}_{m}"

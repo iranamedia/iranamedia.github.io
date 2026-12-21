@@ -18,11 +18,31 @@ for it in m.get("items", []):
             continue
     except Exception:
         continue
-    if any(it["key"] in (x.get("title", "") + " " + x.get("body", "")) for x in items):
-        print("خبر خواسته‌شده هست:", it["key"])
+    hrs = it.get("hours")                                     # تنها در این ساعت‌های تهران (مانند [8])
+    if hrs:
+        mh = re.search(r"ساعت\s*([۰-۹0-9]+)", d.get("stamp", ""))
+        if not mh or int(mh.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) not in hrs:
+            continue
+    have = [x for x in items if re.search(it["key"], x.get("title", "") + " " + x.get("body", ""), re.S)]   # key: واژه یا الگو
+    pos = it.get("pos")                                       # جای خواسته‌شده (۰ = نخست)
+    if have:
+        x = have[0]
+        if it.get("voice"):
+            x["voice"] = it["voice"]
+        if pos is not None and items.index(x) != pos:
+            items.remove(x)
+            items.insert(min(pos, len(items)), x)
+            print("خبر خواسته‌شده به جای", pos, "رفت:", it["key"])
+            changed = True
+        else:
+            print("خبر خواسته‌شده هست:", it["key"])
+        changed = changed or bool(it.get("voice"))
         continue
     n = len(items)
-    items.insert(1 if items else 0, {"title": it["title"], "body": it["body"]})
+    new = {"title": it["title"], "body": it["body"]}
+    if it.get("voice"):
+        new["voice"] = it["voice"]
+    items.insert(min(pos, len(items)) if pos is not None else (1 if items else 0), new)
     if voiced and n >= 5:
         items[:] = items[:5]
     if it.get("source") and it["source"] not in d.setdefault("sources", []):
