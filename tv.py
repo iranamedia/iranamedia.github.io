@@ -64,7 +64,7 @@ PEXELS = os.environ.get("PEXELS_API_KEY", "")
 PIXABAY = os.environ.get("PIXABAY_API_KEY", "")
 TALK_DIR = os.environ.get("TALK_DIR", os.path.join(HERE, "_talk"))   # چهره‌های گویا (tools/talk_shot.py)
 ON_CAM_MAX = float(os.environ.get("ON_CAM_MAX", "7"))
-PRINCE = re.compile(r"شهریار\s*ایران|رضا\s*پهلوی|شاهزاده\s*رضا|رضا\s*شاه\s*دوم|رضاشاه\s*دوم")   # شهریار ایران
+PRINCE = re.compile(r"^(?!.*(?:شهبانو|فرح\s*پهلوی))(?=.*(?:شهریار\s*ایران|رضا\s*پهلوی|شاهزاده\s*رضا|رضا\s*شاه\s*دوم|رضاشاه\s*دوم))", re.S)   # شهریار ایران
 TWO_SHOT = 4.0          # پس از آرم آغاز: نمای استودیو با هر دو گوینده (ثانیه)
 BROLL_SOURCE = {"name": "Pexels"}
 

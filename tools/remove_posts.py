@@ -33,6 +33,7 @@ if len(win) == 2:
             if a <= when <= b and ("tgme_widget_message_video" in block or "video_player" in block):
                 ids.add(mid)
                 print("پست ویدیویی", mid, when.isoformat())
+        print("برگه:", len(posts), "پست", posts[0][0], "تا", posts[-1][0], oldest.isoformat() if oldest else "-", flush=True)
         before = min(int(m) for m, _ in posts)
         if oldest and oldest < a:
             break

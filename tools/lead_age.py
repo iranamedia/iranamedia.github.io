@@ -9,7 +9,7 @@ import datetime, json, os, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import re  # noqa: E402
-from pin_prince import FA, VOICED, age_hours, is_prince, window  # noqa: E402
+from pin_prince import FA, VOICED, age_hours, is_prince, is_shahbanu, window  # noqa: E402
 
 MAX_HOURS = float(os.environ.get("LEAD_MAX_HOURS", "3"))          # هر خبر دیگر
 URL = os.environ.get("LEAD_URL", "https://iranamedia.github.io/lead.json")
@@ -55,17 +55,24 @@ def main(path, out, prince_path="bulletin/prince.json"):
         since = since or t
         hours = (t - since).total_seconds() / 3600
         saved = json.load(open(prince_path, encoding="utf-8")) if os.path.exists(prince_path) else {}
-        limit = window(saved) if is_prince(items[0]) else MAX_HOURS
+        pair = len(items) > 1 and is_shahbanu(items[0]) and is_prince(items[1])   # پیام شهبانو و پس از آن پیام شهریار ایران: با هم
+        lead_it = items[1] if pair else items[0]
+        limit = window(saved) if is_prince(lead_it) else MAX_HOURS
         m = re.search(r"ساعت\s*(\d+)", b.get("stamp", "").translate(FA))
-        if is_prince(items[0]) and m and int(m.group(1)) % 24 in VOICED and saved and age_hours(saved) <= 12.5:
+        if is_prince(lead_it) and m and int(m.group(1)) % 24 in VOICED and saved and age_hours(saved) <= 12.5:
             limit = max(limit, 999)                   # نخستین برنامه‌ی سیما پس از رویداد ایشان: نخست می‌ماند
         pin = parse(saved.get("pin_until", "")) if saved else None
         ph = [int(h) % 24 for h in saved.get("pin_hours", [])] if saved else []
-        if is_prince(items[0]) and pin and pin > t and (not ph or (m and int(m.group(1)) % 24 in ph)):
+        if is_prince(lead_it) and pin and pin > t and (not ph or (m and int(m.group(1)) % 24 in ph)):
             limit = max(limit, 999)                   # به خواست رسانه تا pin_until نخست است
-        if hours > limit and len(items) > 1:
+        if hours > limit and len(items) > (2 if pair else 1):
             retired[title] = t.isoformat()
-            items.insert(1, items.pop(0))
+            if pair:
+                retired[items[1].get("title", "")] = t.isoformat()
+                a, b2 = items.pop(0), items.pop(0)
+                items[1:1] = [a, b2]
+            else:
+                items.insert(1, items.pop(0))
             print(f"خبر صدر {hours:.0f} ساعت در صدر بود؛ یک پله پایین رفت:", title)
             title, since = items[0].get("title", ""), t
         b["items"] = items

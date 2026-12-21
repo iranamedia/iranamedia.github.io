@@ -11,7 +11,7 @@
 import datetime, json, os, re, sys
 VOICED = (8, 20)    # ساعت‌های گفتاری تهران (رادیو و تلویزیون): ۵ خبر
 
-PRINCE = re.compile(r"شهریار\s*ایران|رضا\s*پهلوی|شاهزاده\s*رضا|رضا\s*شاه\s*دوم|رضاشاه\s*دوم")   # شهریار ایران، شاهزاده رضا پهلوی، رضاشاه دوم
+PRINCE = re.compile(r"^(?!.*(?:شهبانو|فرح\s*پهلوی))(?=.*(?:شهریار\s*ایران|رضا\s*پهلوی|شاهزاده\s*رضا|رضا\s*شاه\s*دوم|رضاشاه\s*دوم))", re.S)   # شهریار ایران، شاهزاده رضا پهلوی، رضاشاه دوم
 FA = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
 DEFAULT_HOURS = 12
 
@@ -23,6 +23,24 @@ def window(saved):
     except (TypeError, ValueError):
         h = DEFAULT_HOURS
     return 6.0 if h <= 6 else 12.0
+
+
+SHAHBANU = re.compile(r"شهبانو|فرح\s*پهلوی")
+
+
+def is_shahbanu(it):
+    return bool(SHAHBANU.search(it.get("title", "")))
+
+
+def royal_order(items):
+    """پیام شهبانو و پیام شهریار ایران با هم: نخست پیام شهبانو، سپس پیام شهریار ایران."""
+    k = next((i for i, it in enumerate(items) if is_prince(it)), None)
+    sb = [it for it in items if is_shahbanu(it)]
+    if k is None or not sb:
+        return items
+    rest = [it for it in items if not is_shahbanu(it)]
+    k = next(i for i, it in enumerate(rest) if is_prince(it))
+    return rest[:k] + sb[:1] + rest[k:] + sb[1:]
 
 
 def is_prince(it):
@@ -91,6 +109,7 @@ def main(path, prince_path):
                 for it in others:
                     it.pop("lead", None)
                 b["items"] = ([pinned] + rest)[:cap]
+            b["items"] = royal_order(b["items"])
             json.dump(b, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print("رویداد برگزیده تا", saved["pin_until"], "جای", rank, ":", pinned["title"])
             return
@@ -117,6 +136,7 @@ def main(path, prince_path):
         b["items"] = (lead + mine + rest)[:cap]
     for it in b["items"]:
         it.pop("lead", None)
+    b["items"] = royal_order(b["items"])
     json.dump(b, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("نخستین خبر:", b["items"][0]["title"] if b["items"] else "-")
 

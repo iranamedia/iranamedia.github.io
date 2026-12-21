@@ -126,7 +126,8 @@ for u in updates:
     day = datetime.datetime.fromtimestamp(m.get("forward_date") or (m.get("forward_origin") or {}).get("date") or m["date"], datetime.timezone.utc).strftime("%Y-%m-%d")
     name = f"{day}_{m['message_id']}{ext}"
     fwd = m.get("forward_from_chat") or (m.get("forward_origin") or {}).get("chat") or {}   # Bot API نو: forward_origin
-    prince = (fwd.get("username", "").lower() == "officialrezapahlavi") or bool(PRINCE.search(m.get("caption", "") + " " + fwd.get("title", "")))
+    shahbanu = bool(re.search(r"شهبانو|فرح\s*پهلوی|Farah", m.get("caption", "") + " " + fwd.get("title", ""), re.I))
+    prince = not shahbanu and ((fwd.get("username", "").lower() == "officialrezapahlavi") or bool(PRINCE.search(m.get("caption", "") + " " + fwd.get("title", ""))))
     where = DIR if prince else EV_DIR
     os.makedirs(where, exist_ok=True)
     urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{TOKEN}/{f['file_path']}", os.path.join(where, name))
