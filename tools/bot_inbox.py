@@ -11,6 +11,7 @@ TOKEN = os.environ["TOKEN"]
 STATE = os.path.join(HERE, "bulletin", "bot_inbox.json")
 DIR = os.path.join(HERE, "assets", "prince")
 EV_DIR = os.path.join(HERE, "assets", "events")
+OWN = "IranaMediaNews"                                # کانال خود ایرانا
 PRINCE = re.compile(r"شهریار\s*ایران|پهلوی|شاهزاده|رضا\s*شاه\s*دوم|رضاشاه\s*دوم|Pahlavi", re.I)
 
 
@@ -92,6 +93,25 @@ for u in updates:
     ext = ".mp4"
     if not media and m.get("photo"):
         media, ext = m["photo"][-1], ".jpg"
+    fo = m.get("forward_origin") or {}
+    own = ((fo.get("chat") or {}).get("username") or (m.get("forward_from_chat") or {}).get("username") or "").lower()
+    if own == OWN.lower():                            # پستی از خود ایرانا: برای برداشتن (پس از «بردار»)
+        mid = fo.get("message_id") or m.get("forward_from_message_id")
+        if mid:
+            state.setdefault("remove", []).append({"msg": mid, "time": m["date"]})
+            api("sendMessage", chat_id=m["chat"]["id"], text=f"پست {mid} کانال ایرانا. برای برداشتن آن از کانال بنویسید «بردار».")
+        continue
+    txt0 = (m.get("text") or "").strip()
+    if not media and txt0 in ("بردار", "پاک", "پاک کن", "برداشته شود"):
+        todo = [r for r in state.get("remove", []) if m["date"] - r["time"] < 3600]
+        for r in todo:
+            try:
+                api("deleteMessage", chat_id="@" + OWN, message_id=r["msg"])
+                api("sendMessage", chat_id=m["chat"]["id"], text=f"✅ پست {r['msg']} از کانال برداشته شد.")
+            except Exception as e:
+                api("sendMessage", chat_id=m["chat"]["id"], text=f"پست {r['msg']} برداشته نشد: {e}")
+        state["remove"] = [r for r in state.get("remove", []) if r not in todo]
+        continue
     if not media:
         txt = (m.get("text") or "").strip()
         if txt and not txt.startswith("/"):           # نوشته برای نگاره‌های بی‌نوشته: پاسخ به همان نگاره، یا تا ۲ ساعت پس از آن

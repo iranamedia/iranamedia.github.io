@@ -277,7 +277,8 @@ jobs:
         run: |
           git add bulletin/tv_last.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name=irana-bot -c user.email=bot@iranamedia.github.io commit -qm "واپسین برنامه‌ی سیما [skip ci]"
+          git config user.name irana-bot && git config user.email bot@iranamedia.github.io
+          git commit -qm "واپسین برنامه‌ی سیما [skip ci]"
           for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
       - uses: actions/upload-artifact@v4
         if: always() && steps.tv.outcome == 'success'
