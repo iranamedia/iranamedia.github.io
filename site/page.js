@@ -67,7 +67,7 @@
     if (s.body) { var p = document.createElement('p'); p.className = 'tv-body'; p.textContent = s.body; w.appendChild(p); }
     if (soundOn && !faVoices.length && i === 0) { var n = document.createElement('p'); n.className = 'tv-notice'; n.textContent = 'صدای فارسی روی این دستگاه نیست؛ پخش بی‌صدا ادامه می‌یابد.'; w.appendChild(n); }
     stage.appendChild(w); stage.scrollTop = 0;
-    $('tvCount').textContent = (i + 1).toLocaleString('fa-IR') + ' از ' + slides.length.toLocaleString('fa-IR');
+    $('tvCount').textContent = '';   // شمارش خبرها نشان داده نمی‌شود
     $('tvPrev').disabled = i === 0;
   }
 

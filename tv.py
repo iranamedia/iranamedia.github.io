@@ -252,7 +252,8 @@ def lower_third(b, path, title, label):
     ld.rectangle([0, top, W, top + 5], fill=GOLD + (255,))
     img.alpha_composite(layer)
     d = ImageDraw.Draw(img)
-    at_right(d, W - 70, top + 20, label, F["small"], GOLD)
+    if label:
+        at_right(d, W - 70, top + 20, label, F["small"], GOLD)
     y = top + 20 + max(52, (H - 100 - top - 20 - len(lines) * 84) // 2)
     for line in lines:
         centered3d(d, y, line, F["lower"], WHITE, 5); y += 84
@@ -262,7 +263,7 @@ def lower_third(b, path, title, label):
 def slide_story(b, n, path, over_video=False, credit=None):
     it, total = b["items"][n], min(len(b["items"]), 5)
     img, d = frame(b, transparent=over_video)
-    count = f"خبر {str(n + 1).translate(FA)} از {str(total).translate(FA)}"
+    # شمارش خبرها («خبر ۱ از ۵») نشان داده نمی‌شود
     if over_video:
         lines = wrap(d, it["title"], F["lower"], W - 300)[:3]
         top = H - 140 - (96 + len(lines) * 84)
@@ -274,13 +275,11 @@ def slide_story(b, n, path, over_video=False, credit=None):
         img.alpha_composite(layer)
         d = ImageDraw.Draw(img)
         at_left(d, 56, 158, credit or ("تصویر نمادین · " + BROLL_SOURCE["name"]), F["small"], MIST)
-        at_right(d, W - 120, top + 18, count, F["small"], GOLD)
         y = top + 72
         for line in lines:
             centered(d, y, line, F["lower"], WHITE); y += 84
         img.save(path)
     else:
-        centered(d, 170, count, F["meta"], GOLD)
         lines = wrap(d, it["title"], F["head"], W - 320)[:6]
         y = 250 + max(0, (H - 140 - 250 - len(lines) * 108) // 2)
         for line in lines:
@@ -1322,7 +1321,7 @@ def build():
         else:
             n, voice = key[1], key[2]
             photo = studio_photo(voice, sh.get("mood", "")) if on_cam else None   # خبر سوگ: گوینده‌ی جدی یا هیچ
-            count = f"خبر {str(n + 1).translate(FA)} از {str(min(len(b['items']), 5)).translate(FA)}"
+            count = ""                                  # شمارش خبرها نشان داده نمی‌شود
             it_n = b["items"][n]
             ev, ev_credit = (None, "")
             if not PRINCE.search(it_n["title"]):            # نگاره‌ی خود رویداد (ربات یا کانال‌ها) بر فیلم نمادین برتری دارد

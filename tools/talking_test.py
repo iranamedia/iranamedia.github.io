@@ -57,7 +57,7 @@ for who, voice_id, it, n in parts:
     step(f"چهره‌ی گویای {who}", t0)
 
     png = os.path.join(OUT, f"lt_{who}.png")
-    count = f"خبر {str(n + 1).translate(tv.FA)} از {str(min(len(b['items']), 5)).translate(tv.FA)}"
+    count = ""
     tv.lower_third(b, png, it["title"], count)
     clip = os.path.join(OUT, f"clip_{who}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vids[-1], "-loop", "1", "-i", png, "-i", mp3,
