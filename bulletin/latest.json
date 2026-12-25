@@ -11,7 +11,7 @@
   },
   {
    "title": "هرانا: حکم ۴۳ سال زندان برای شهریار شمس",
-   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، مراجع قضایی جمهوری اسلامی شهریار شمس را به ۴۳ سال زندان محکوم کرده‌اند. این یکی از سنگین‌ترین حکم‌های زندانی است که این سازمان مدافع حقوق بشر در هفته‌های اخیر گزارش داده است."
+   "body": "به گزارش خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران، مراجع قضایی جمهوری اسلامی شهریار شمس را به ۴۳ سال زندان محکوم کرده‌اند."
   }
  ],
  "say": {
@@ -20,7 +20,13 @@
   "برنت": "بِرِنت"
  },
  "sources": [
-  {"name": "Al Jazeera (ترامپ، عزیزی، سپاه، عراق)", "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027"},
-  {"name": "HRANA (شهریار شمس)", "url": "https://www.en-hrana.org/shahriar-shams-sentenced-to-43-years-in-prison/"}
+  {
+   "name": "Al Jazeera (ترامپ، عزیزی، سپاه، عراق)",
+   "url": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027"
+  },
+  {
+   "name": "HRANA (شهریار شمس)",
+   "url": "https://www.en-hrana.org/shahriar-shams-sentenced-to-43-years-in-prison/"
+  }
  ]
 }
