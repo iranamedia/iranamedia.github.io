@@ -1,13 +1,13 @@
 {
- "stamp": "ساعت ۴ به وقت تهران، یکشنبه ۶ دی سال ۲۵۸۵",
+ "stamp": "ساعت ۵ به وقت تهران، یکشنبه ۶ دی سال ۲۵۸۵",
  "items": [
-  {
-   "title": "نیروی دریایی ارتش جمهوری اسلامی: نفتکش سوم پس از برخورد با مین آتش گرفت",
-   "body": "نیروی دریایی ارتش جمهوری اسلامی ادعا کرد بامداد شنبه ۵ دی یک نفتکش در شرق تنگه‌ی هرمز پس از برخورد با مین دریایی آتش گرفت و آن را سومین کشتی‌ای خواند که از شب آدینه به همین گونه آتش گرفته است. هیچ منبع مستقلی این ادعا را تأیید نکرده است. همزمان یک هیئت بلندپایه‌ی عراقی برای گفت‌وگو درباره‌ی حمله به نفتکش‌های عراقی در نزدیکی بصره به تهران رفت. گزارش‌ها می‌گویند در روزهای گذشته ۱۳ کشتی در آن پهنه هدف پهپادها قرار گرفته‌اند."
-  },
   {
    "title": "هرانا: دست‌کم ۷۰۶۸ تن در خیزش سراسری کشته شده‌اند",
    "body": "خبرگزاری مجموعهٔ فعالان حقوق بشر در ایران در گزارش آماری سالانه‌ی خود، که پنجشنبه ۴ دی منتشر شد، اعلام کرد کشته شدن دست‌کم ۷۰۶۸ تن در خیزش سراسری را تأیید کرده است. این گزارش بر پایه‌ی بررسی ۱۷۴۲۴ گزارش از ۱۱ دی ۲۵۸۴ تا ۲۹ آذر ۲۵۸۵ فراهم شده است. سازمان نامبرده‌ی مدافع حقوق بشر این گزارش را گزارشی آغازین خوانده است."
+  },
+  {
+   "title": "نیروی دریایی ارتش جمهوری اسلامی: نفتکش سوم پس از برخورد با مین آتش گرفت",
+   "body": "نیروی دریایی ارتش جمهوری اسلامی ادعا کرد بامداد شنبه ۵ دی یک نفتکش در شرق تنگه‌ی هرمز پس از برخورد با مین دریایی آتش گرفت و آن را سومین کشتی‌ای خواند که از شب آدینه به همین گونه آتش گرفته است. هیچ منبع مستقلی این ادعا را تأیید نکرده است. همزمان یک هیئت بلندپایه‌ی عراقی برای گفت‌وگو درباره‌ی حمله به نفتکش‌های عراقی در نزدیکی بصره به تهران رفت. گزارش‌ها می‌گویند در روزهای گذشته ۱۳ کشتی در آن پهنه هدف پهپادها قرار گرفته‌اند."
   },
   {
    "title": "هرانا: حکم اعدام برای علی آقابابایی در اصفهان",
@@ -39,11 +39,26 @@
   }
  ],
  "sources": [
-  {"name": "The New Arab (live, 26 Dec)", "url": "https://www.newarab.com/news/israel-kills-4-gaza-kataib-hezbollah-warns-over-us-embassy"},
-  {"name": "Khaleej Times (live, 26 Dec)", "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"},
-  {"name": "HRANA annual report 2026", "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/"},
-  {"name": "HRANA (Hesam Bakhshi)", "url": "https://www.en-hrana.org/hesam-bakhshi-sentenced-to-26-years-in-prison-and-supplementary-punishment/"},
-  {"name": "HRANA", "url": "https://www.en-hrana.org/"}
+  {
+   "name": "The New Arab (live, 26 Dec)",
+   "url": "https://www.newarab.com/news/israel-kills-4-gaza-kataib-hezbollah-warns-over-us-embassy"
+  },
+  {
+   "name": "Khaleej Times (live, 26 Dec)",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-december-26-2026"
+  },
+  {
+   "name": "HRANA annual report 2026",
+   "url": "https://www.en-hrana.org/annual-statistical-report-of-human-rights-conditions-in-iran-2026/"
+  },
+  {
+   "name": "HRANA (Hesam Bakhshi)",
+   "url": "https://www.en-hrana.org/hesam-bakhshi-sentenced-to-26-years-in-prison-and-supplementary-punishment/"
+  },
+  {
+   "name": "HRANA",
+   "url": "https://www.en-hrana.org/"
+  }
  ],
  "say": {
   "کتائب حزب‌الله": "کَتائِبِ حِزبُ‌الله",
