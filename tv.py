@@ -727,7 +727,7 @@ def thumb_picture(b, wide, shots, intro_len):
         except Exception as e:
             print("نگاره‌ی رویداد:", e, flush=True)
             return None
-    photos = prince_photos_for(b["items"][0]) or prince_photos()
+    photos = prince_photos_for(b["items"][0]) or prince_general()   # سرنما: تنها نگاره‌ی همین پیام، هرگز نگاره‌ی پیام‌های پیشین
     if photos:
         k = sum(map(ord, b.get("stamp", ""))) % len(photos)          # هر بخش، عکسی دیگر
         return Image.open(photos[k]).convert("RGB")
@@ -1371,7 +1371,7 @@ def build():
                     except subprocess.CalledProcessError:
                         bv = None
                 rank = sum(1 for j in range(n) if PRINCE.search(b["items"][j]["title"]))   # چندمین خبر ایشان
-                pps = (prince_photos_for(b["items"][n]) or prince_photos(rank)) if not bv and PRINCE.search(b["items"][n]["title"]) else []
+                pps = (prince_photos_for(b["items"][n]) or prince_general(rank)) if not bv and PRINCE.search(b["items"][n]["title"]) else []
                 if pps:                                    # خبر شهریار ایران: عکس‌های ایشان یکی پس از دیگری، با حرکت آرام
                     slide_story(b, n, png, over_video=True, credit="عکس: حساب رسمی شهریار ایران")
                     pps = pps[:max(1, int(rest // 3))]     # هر عکس دست‌کم ۳ ثانیه
