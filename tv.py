@@ -1467,7 +1467,22 @@ def tv_last_set(**kv):
     json.dump(d, open(TV_LAST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def tg_fit(path, limit=48 * 1024 * 1024):
+    """تلگرام به ربات تا ۵۰ مگابایت می‌پذیرد: برنامه‌ی بلندتر (مانند پیام همایونی سراسر) با بیت‌ریت کمتر برای تلگرام."""
+    if os.path.getsize(path) <= limit:
+        return path
+    d = dur(path)
+    vb = max(250, int((limit * 8 / 1024) / d * 0.92) - 128)      # kbit/s
+    out = os.path.join(os.path.dirname(path), "irana-tv-telegram.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{vb}k",
+                    "-maxrate", f"{int(vb * 1.3)}k", "-bufsize", f"{vb * 2}k", "-c:a", "aac", "-b:a", "128k",
+                    "-movflags", "+faststart", out], check=True)
+    print(f"تلگرام: برنامه‌ی بلند ({os.path.getsize(path) // 1048576} MB) با {vb}k به {os.path.getsize(out) // 1048576} MB", flush=True)
+    return out
+
+
 def send(path, cap):
+    path = tg_fit(path)
     boundary = uuid.uuid4().hex
     body = b""
     prev = tv_last().get("telegram")
