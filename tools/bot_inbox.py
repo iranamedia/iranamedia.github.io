@@ -175,10 +175,27 @@ for u in updates:
                 meta["still"] = still
             except Exception as e:
                 print("نما گرفته نشد:", e)
+    still_meta = None
+    if prince and ext == ".mp4":                       # نگاره‌ی ایستای برازنده از همان پیام: نگاره‌ی رویی ویدیو، وگرنه نمایی با دهان بسته
+        still = name[:-4] + ".jpg"
+        try:
+            cov = sorted(media.get("cover") or [], key=lambda p: p.get("width", 0))
+            if cov and cov[-1].get("width", 0) >= 480:
+                cf = api("getFile", file_id=cov[-1]["file_id"])
+                urllib.request.urlretrieve(f"https://api.telegram.org/file/bot{TOKEN}/{cf['file_path']}", os.path.join(where, still))
+            else:
+                subprocess.run([sys.executable, os.path.join(HERE, "tools", "still.py"), os.path.join(where, name),
+                                os.path.join(where, still)], check=True, timeout=300)
+            still_meta = {"file": still, "received": meta["received"], "caption": cap, "from_channel": meta["from_channel"],
+                          "note": "نگاره‌ی ایستای همان پیام"}
+        except Exception as e:
+            print("نگاره‌ی ایستا ساخته نشد:", e)
     r = re.search(r"([\d۰-۹:.]+)\s*(?:تا|-|–)\s*([\d۰-۹:.]+)", m.get("caption", "") + " " + m.get("text", ""))
     if r:
         meta["start"], meta["end"] = seconds(r.group(1)), seconds(r.group(2))
     state["files"].append(meta)
+    if still_meta:
+        state["files"].append(still_meta)
     print("گرفته شد:", name, media.get("duration", ""), "ثانیه")
     if not prince and not cap and grp and any(f.get("group") == grp for f in state["files"][:-1]):
         continue                                      # آلبوم: یک پرسش برای همه بس است

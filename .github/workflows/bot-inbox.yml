@@ -29,5 +29,6 @@ jobs:
         run: |
           mkdir -p assets/events && git add assets/prince assets/events bulletin/bot_inbox.json
           if git diff --cached --quiet; then echo "چیزی تازه نیست"; exit 0; fi
-          git -c user.name=irana-bot -c user.email=bot@iranamedia.github.io commit -qm "ویدیو یا عکس تازه از ربات (شهریار ایران یا رویداد) [skip ci]"
+          git config user.name irana-bot && git config user.email bot@iranamedia.github.io
+          git commit -qm "ویدیو یا عکس تازه از ربات (شهریار ایران یا رویداد) [skip ci]"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
