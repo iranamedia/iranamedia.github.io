@@ -112,9 +112,9 @@
  "x": [
   {
    "platform": "x",
-   "url": "https://x.com/PahlaviReza/status/2115035726001676350",
-   "time": "Tue Oct 27 10:59:47 +0000 2026",
-   "text": "ملت شریف و شجاع ایران،\n\nجمهوری اسلامی امروز دیگر آن رژیمی نیست که یک سال پیش بر ایران حکومت می‌کرد. این رژیم اکنون ضعیف‌تر از هر زمان دیگری است و رهبرِ مفقود و دیگر سرکردگان آن، بیش از هر چیز از قدرت ملت ایران هراس دارند؛ از یک خیزش سراسری و مؤثر که به عمر این رژیم شیطانی پایان https://t.co/uy1QEcKJTp"
+   "url": "https://x.com/PahlaviReza/status/2137466339560235384",
+   "time": "Mon Dec 28 08:31:02 +0000 2026",
+   "text": "هم‌میهنانم،\n\nامروز یک سال از آغاز انقلاب شیر و خورشید می‌گذرد، و می‌خواهم با شما درباره مسیری که تاکنون پیموده‌ایم، شرایط کنونی، و برنامه‌های مشخص روزهای پیش رو در داخل و خارج از ایران، سخن بگویم.\n\nیک سال پیش، بازاریان و مردم جان-به-لب رسیده، با اعتراضات و تظاهرات شجاعانه خود، https://t.co/2Upn8wSJfb"
   },
   {
    "platform": "x",
@@ -172,7 +172,6 @@
   }
  ],
  "errors": {
-  "x": "آینه‌های اِکس: https://nitter.privacydev.net: <urlopen error [Errno 111] Connection refused>",
-  "instagram": "اینستاگرام: officialrezapahlavi: HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AcbGklwJtfztX7WFMJZHKCA\"}}"
+  "instagram": "اینستاگرام: officialrezapahlavi: HTTP 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AiHi15QJvmpoaL6e15gxOsg\"}}"
  }
 }
