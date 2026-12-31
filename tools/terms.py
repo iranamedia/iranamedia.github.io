@@ -154,12 +154,29 @@ def royal(sentence):
                   lambda m: re.sub(r"[\s\u200c]+است$", "‌اند", m.group(1)) if re.search(r"ه[\s\u200c]+است$", m.group(1)) else m.group(1) + "ند", sentence)
 
 
+IRI = re.compile(r"جمهوری[\s\u200c]*اسلامی|خامنه[\u200c\s]?ای|پزشکیان|عراقچی|قالیباف|اژه[\u200c\s]?ای|سپاه|بسیج|وزیر|وزارت|سخنگوی|نماینده|مجلس|امام[\s\u200c]*جمعه|فرمانده|مقام|رئیس[\s\u200c]*قوه|دادستان|استاندار|فرماندار|ولی[\s\u200c]*فقیه|مسئول|هسته[\u200c\s]?ای|موشکی|انرژی[\s\u200c]*اتمی")
+ROYAL = re.compile(r"شهریار[\s\u200c]*ایران|شاهزاده|رضا[\s\u200c]*پهلوی|رضا[\s\u200c]*شاه|شهبانو|فرح[\s\u200c]*پهلوی|پادشاه")
+_E = r"(?![\w\u200c])"
+
+
+def iri_words(sentence):
+    """برای مقامات جمهوری اسلامی: «اظهار/اظهارات» نه «سخن/سخنان»؛ «محقق» نه «دانشمند» (جمله‌ای که از جمهوری اسلامی است، نه از شهریار ایران)."""
+    if not IRI.search(sentence) or ROYAL.search(sentence):
+        return sentence
+    for pat, rep in ((rf"سخن[\s\u200c]*گفتند{_E}", "اظهار کردند"), (rf"سخن[\s\u200c]*گفت{_E}", "اظهار کرد"),
+                     (r"سخن[\s\u200c]*گفته", "اظهار کرده"), (r"سخن[\s\u200c]*می[\s\u200c]*گوی", "اظهار می‌کن"),
+                     (r"سخنان", "اظهارات"), (rf"(?<![\w\u200c])سخن(?=ی{_E}|{_E})(?![\s\u200c]*گو)", "اظهار"),
+                     (r"دانشمندان", "محققان"), (r"دانشمند", "محقق")):
+        sentence = re.sub(pat, rep, sentence)
+    return sentence
+
+
 def fix(text):
     for pat, rep in TERMS:
         text = re.sub(pat, rep, text)
     text = no_origin(text)
     text = fix_dates(text)                          # تاریخ‌ها بر پایه‌ی گاهنامه‌ی ایرانی
-    return "".join(royal(own_trade(p)) for p in re.split(r"(?<=[.!؟?؛])", text))
+    return "".join(iri_words(royal(own_trade(p))) for p in re.split(r"(?<=[.!؟?؛])", text))
 
 
 if __name__ == "__main__":
