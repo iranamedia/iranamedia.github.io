@@ -1,9 +1,9 @@
 {
- "stamp": "ساعت ۱۷ به وقت تهران، آدینه ۱۱ دی سال ۲۵۸۵",
+ "stamp": "ساعت ۱۸ به وقت تهران، آدینه ۱۱ دی سال ۲۵۸۵",
  "items": [
   {
-   "title": "نیروی دریایی ارتش و سپاه پاسداران انقلاب اسلامی: چهار نفتکش دیگر در تنگه‌ی هرمز و پیرامون آن به مین برخورد کردند",
-   "body": "نیروی دریایی ارتش جمهوری اسلامی و نیروی دریایی سپاه پاسداران انقلاب اسلامی آدینه ۱۱ دی ادعا کردند چهار نفتکش دیگر در تنگه‌ی هرمز و پیرامون آن به مین دریایی برخورد کرده و آتش گرفته‌اند؛ به ادعای آنان، دو نفتکش در شرق تنگه و یکی در شمال یک جزیره‌ی عمان آسیب دیده‌اند. سپاه پاسداران انقلاب اسلامی ادعا کرد دو نفتکشی که به آن‌ها نسبت داده، در «قاچاق نفت» و جابه‌جایی بار از کشتی به کشتی دست داشته‌اند. نام هیچ‌یک از این نفتکش‌ها گفته نشده و این ادعاها به‌گونه‌ی مستقل تأیید نشده است. جمهوری اسلامی پیش‌تر ادعا کرده بود ۱۳ کشتی در دو شب گذشته در شرق تنگه‌ی هرمز به مین برخورد کرده‌اند."
+   "title": "جمهوری اسلامی: میزبان گفت‌وگوی وزیران خارجه‌ی کشورهای منطقه در هفته‌ی آینده",
+   "body": "به گزارش خبرگزاری‌ها، جمهوری اسلامی آدینه ۱۱ دی اعلام کرد هفته‌ی آینده میزبان گفت‌وگوی وزیران خارجه‌ی کشورهای منطقه خواهد بود. این اعلام در میانه‌ی تلاش‌های دیپلماتیک و در حالی است که تنش میان آمریکا و جمهوری اسلامی بر سر تنگه‌ی هرمز و برخورد نفتکش‌ها با مین در این آبراه بالا گرفته است. نام کشورهای شرکت‌کننده در این گزارش نیامده است."
   },
   {
    "title": "هرانا: حکم حبس ۵ سال زندان برای یک بازداشت‌شده‌ی خیزش دی‌ماه و ۷ سال زندان برای یک بهایی در ارومیه",
@@ -12,6 +12,10 @@
   {
    "title": "هەنگاو: حکم زندان برای حمید کلانتری و مصادره‌ی دارایی پنج خانواده‌ی بهایی در اصفهان",
    "body": "سازمان مدافع حقوق بشر هەنگاو گزارش داد حمید کلانتری، که در پی اعتراضات دی‌ماه ۲۵۸۴ بازداشت شده بود، به زندان محکوم شده است. این سازمان همچنین گزارش داد مراجع قضایی جمهوری اسلامی در اصفهان دستور مصادره‌ی دارایی دست‌کم پنج خانواده‌ی بهایی را داده‌اند. هەنگاو آدینه ۱۱ دی نیز از بازداشت دست‌کم ۱۰ تن دیگر در یورش‌های جداگانه‌ی مأموران جمهوری اسلامی خبر داد."
+  },
+  {
+   "title": "سپاه پاسداران انقلاب اسلامی و ارتش جمهوری اسلامی: چهار نفتکش دیگر در تنگه‌ی هرمز به مین برخورد کردند",
+   "body": "نیروی دریایی ارتش جمهوری اسلامی و سپاه پاسداران انقلاب اسلامی ادعا کردند چهار نفتکش دیگر در تنگه‌ی هرمز و پیرامون آن به مین برخورد کرده و آتش گرفته‌اند؛ این ادعاها به‌گونه‌ی مستقل تأیید نشده است."
   },
   {
    "title": "شهریار ایران: ۱۸ و ۱۹ دی روزهای اعتصاب و عدم همکاری خواهند بود",
@@ -28,14 +32,45 @@
   "حمید کلانتری": "حَمیدِ کَلانتَری"
  },
  "sources": [
-  {"name": "NationPress (Iranian army and IRGC navy statements)", "url": "https://www.nationpress.com/international/iran-says-4-more-tankers-ablaze-in-hormuz"},
-  {"name": "Al Jazeera and news agencies", "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes"},
-  {"name": "HRANA", "url": "https://en-hrana.org/hossein-alizadeh-azar-sentenced-to-prison/"},
-  {"name": "HRANA", "url": "https://en-hrana.org/bahai-citizen-rashin-misaghi-sentenced-to-seven-years-in-prison/"},
-  {"name": "Hengaw", "url": "https://hengaw.org/en/content/news-sentences-2026-12-31-18541"},
-  {"name": "Hengaw", "url": "https://hengaw.org/en/content/news-minorities-2026-12-30-18540"},
-  {"name": "Hengaw", "url": "https://hengaw.org/en/content/news-detention-2027-01-01-18542"},
-  {"name": "تلگرام رسمی شهریار ایران", "url": "https://t.me/OfficialRezaPahlavi/1927"},
-  {"name": "Reza Pahlavi Communications (X)", "url": "https://x.com/PahlaviComms/status/2127829083304181798"}
+  {
+   "name": "Khaleej Times (news agencies)",
+   "url": "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-january-1-2027"
+  },
+  {
+   "name": "NationPress (Iranian army and IRGC navy statements)",
+   "url": "https://www.nationpress.com/international/iran-says-4-more-tankers-ablaze-in-hormuz"
+  },
+  {
+   "name": "Al Jazeera and news agencies",
+   "url": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes"
+  },
+  {
+   "name": "HRANA",
+   "url": "https://en-hrana.org/hossein-alizadeh-azar-sentenced-to-prison/"
+  },
+  {
+   "name": "HRANA",
+   "url": "https://en-hrana.org/bahai-citizen-rashin-misaghi-sentenced-to-seven-years-in-prison/"
+  },
+  {
+   "name": "Hengaw",
+   "url": "https://hengaw.org/en/content/news-sentences-2026-12-31-18541"
+  },
+  {
+   "name": "Hengaw",
+   "url": "https://hengaw.org/en/content/news-minorities-2026-12-30-18540"
+  },
+  {
+   "name": "Hengaw",
+   "url": "https://hengaw.org/en/content/news-detention-2027-01-01-18542"
+  },
+  {
+   "name": "تلگرام رسمی شهریار ایران",
+   "url": "https://t.me/OfficialRezaPahlavi/1927"
+  },
+  {
+   "name": "Reza Pahlavi Communications (X)",
+   "url": "https://x.com/PahlaviComms/status/2127829083304181798"
+  }
  ]
 }
