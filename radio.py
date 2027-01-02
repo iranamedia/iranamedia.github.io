@@ -67,16 +67,16 @@ SAY = {
     "نقده": "نَقَده",   # Naghade
     "رسانه": "رِسانه",   # رِسانه (نه رَسانه و نه رُسانه)
     # «ی» پایانی که «ا» خوانده می‌شود: مُصطَفا (Mostafa)، نه مصطفی
-    "مصطف[یى]": "مُصطَفا",
+    "مصطف[یىي]": "مُصطَفا",
     "دهدشت": "دِهدَشت",
     r"شب[\s\u200c]*چله": "شبِ چِلّه",
     "چله": "چِلّه",
-    "مرتض[یى]": "مُرتِضا",
-    "مجتب[یى]": "مُجتَبا",
-    "موس[یى]": "موسا",
-    "عیس[یى]": "عیسا",
-    "یحی[یى]": "یَحیا",
-    "حت[یى]": "حَتا",
+    "مرتض[یىي]": "مُرتِضا",
+    "مجتب[یىي]": "مُجتَبا",
+    "موس[یىي]": "موسا",
+    "عیس[یىي]": "عیسا",
+    "یحی[یىي]": "یَحیا",
+    "حت[یىي]": "حَتا",
     r"هـ?(?:ە|ه[\u200c]?|ه)?نگاو": "هِنگائو",   # Hengaw، نه Hengav (هنگاو، هەنگاو، هه‌نگاو، ههنگاو)
     r"Hengaw": "هِنگائو",
     "کردپا": "کُردپا",   # Kurdpa
@@ -129,6 +129,21 @@ FIRST = ("میلاد|نوید|محمد|حمید|سعید|مجید|وحید|ام�
          "توماج|مهران|مهرداد|سهراب|رستم|اردشیر|اردلان|شهروز|بهمن|اسفندیار|کامبیز|فریبرز|رحیم|کریم|مختار|نادر|نریمان")
 NOT_SURNAME = ("و|در|از|به|را|که|با|تا|بر|برای|گفت|گفته|نوشت|افزود|هم|نیز|همچنان|اکنون|پس|پیش|دیروز|امروز|"
                "است|بود|شد|شده|می|نمی|،")
+
+
+def house_say(k, v):
+    """خوانش نویسنده برای یک نام، مگر واژه‌ای که خوانش خود رسانه را دارد (مانند مُجتَبا): آن واژه همیشه به خوانش رسانه."""
+    kw, vw = k.split(" "), v.split(" ")
+    if len(kw) != len(vw):
+        return v
+    out = []
+    for a, c in zip(kw, vw):
+        for key, rep in SAY.items():
+            if re.fullmatch(key, a):
+                c = rep
+                break
+        out.append(c)
+    return " ".join(out)
 
 
 def speakable(text):
@@ -494,7 +509,7 @@ def keep_old_audio():
 def main(src="bulletin/latest.json", dry=False, mode="all"):
     """mode: build (ساختن صدا، بی‌فرستادن)، send (فرستادن آنچه ساخته شده)، all (هر دو)."""
     b = json.load(open(src, encoding="utf-8"))
-    SAY_EXTRA.update({k: v for k, v in (b.get("say") or {}).items() if isinstance(k, str) and isinstance(v, str) and k.strip()})
+    SAY_EXTRA.update({k: house_say(k, v) for k, v in (b.get("say") or {}).items() if isinstance(k, str) and isinstance(v, str) and k.strip()})
     J = lambda x: x.replace("جمعه", "آدینه")         # رسانه ایرانا «آدینه» می‌گوید، نه «جمعه»
     b["stamp"] = J(b["stamp"]); b["items"] = [{k: J(v) for k, v in it.items()} for it in b.get("items", [])]
     if not b.get("items"): print("no items; nothing to send"); return

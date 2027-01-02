@@ -146,7 +146,8 @@ def royal(sentence):
     head = " ".join(sentence.split()[:6])
     if not re.search(SHAH, head):
         return sentence
-    B, A = r"(?<![\w\u200c])(?<!می[\s\u200c])(?<!می\u200c)", r"(?!ند)(?![\w\u200c])"
+    B = r"(?<![\w\u200c])(?<!می[\s\u200c])(?<!می\u200c)(?<!خواهند[\s\u200c])(?<!خواهد[\s\u200c])(?<!خواهیم[\s\u200c])"   # آینده: «خواهند کرد» نه «خواهند کردند»
+    A = r"(?!ند)(?![\w\u200c])"
     first = re.search(rf"{B}({SPEECH}|{OTHER}){A}(?![\s\u200c]*و[\s\u200c]*گو)", sentence)
     if first and re.fullmatch(OTHER, first.group(1)) and re.match(END, sentence[first.end():]):
         sentence = sentence[:first.end()] + "ند" + sentence[first.end():]
