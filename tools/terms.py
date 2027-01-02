@@ -171,12 +171,24 @@ def iri_words(sentence):
     return sentence
 
 
+US_IL = re.compile(r"آمریکا|اسرائیل|ایالات[\s\u200c]*متحده|واشنگتن|پنتاگون|ترامپ|نتانیاهو|جمهوری[\s\u200c]*اسلامی|سپاه")
+OTHER_WARS = re.compile(r"اوکراین|روسیه|غزه|سودان|جهانی[\s\u200c]*(?:اول|دوم)|هشت[\s\u200c]*ساله|عراق[\s\u200c]*و[\s\u200c]*ایران")
+
+
+def war_words(sentence):
+    """پیرامون آمریکا، اسرائیل و جمهوری اسلامی: «عملیات نظامی» یا «حملات» به جای «جنگ»."""
+    if not US_IL.search(sentence) or OTHER_WARS.search(sentence):
+        return sentence
+    sentence = re.sub(r"(?<![\w\u200c])جنگ[\u200c]?ها(?![\w\u200c])", "حملات", sentence)
+    return re.sub(r"(?<![\w\u200c])جنگ(?=[\u0650]?(?![\w\u200c]))", "عملیات نظامی", sentence)
+
+
 def fix(text):
     for pat, rep in TERMS:
         text = re.sub(pat, rep, text)
     text = no_origin(text)
     text = fix_dates(text)                          # تاریخ‌ها بر پایه‌ی گاهنامه‌ی ایرانی
-    return "".join(iri_words(royal(own_trade(p))) for p in re.split(r"(?<=[.!؟?؛])", text))
+    return "".join(war_words(iri_words(royal(own_trade(p)))) for p in re.split(r"(?<=[.!؟?؛])", text))
 
 
 if __name__ == "__main__":

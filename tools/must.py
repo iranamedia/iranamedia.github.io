@@ -23,7 +23,8 @@ for it in m.get("items", []):
         mh = re.search(r"ساعت\s*([۰-۹0-9]+)", d.get("stamp", ""))
         if not mh or int(mh.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) not in hrs:
             continue
-    have = [x for x in items if re.search(it["key"], x.get("title", "") + " " + x.get("body", ""), re.S)]   # key: واژه یا الگو
+    where = (lambda x: x.get("title", "")) if it.get("in") == "title" else (lambda x: x.get("title", "") + " " + x.get("body", ""))
+    have = [x for x in items if re.search(it["key"], where(x), re.S)]   # key: واژه یا الگو (in: title = تنها در تیتر)
     pos = it.get("pos")                                       # جای خواسته‌شده (۰ = نخست)
     if have:
         x = have[0]
