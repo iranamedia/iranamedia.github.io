@@ -61,7 +61,7 @@ jobs:
       - name: "خبر نخست — شهریار ایران تا ۱۲ یا ۶ ساعت، دیگر خبرها تا ۳ ساعت"
         run: python3 tools/lead_age.py bulletin/latest.json _site/lead.json bulletin/prince.json
       - name: خبرهایی که رسانه خواسته (bulletin/must.json) — پس از lead_age، تا جای خواسته‌شده بماند
-        run: python3 tools/must.py bulletin/latest.json bulletin/must.json
+        run: python3 tools/must.py bulletin/latest.json bulletin/must.json bulletin/prince.json
       - uses: actions/cache@v4                 # ffmpeg و قلم‌ها یک بار گرفته و نگه داشته می‌شوند (نسخه‌ی آزموده، ثابت)
         with:
           path: .tools

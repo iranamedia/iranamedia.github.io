@@ -3,7 +3,30 @@
 در بخش‌های ۸ و ۲۰ شمار خبرها همان ۵ می‌ماند (واپسین خبر کنار می‌رود)."""
 import datetime, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pin_prince import FA, PRINCE, age_hours, window
+
 latest, must = sys.argv[1], sys.argv[2]
+prince_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bulletin", "prince.json")
+
+
+def prince_active(stamp):
+    """خبر شهریار ایران هنوز در ساعت‌های خودش است (تازه، یا برگزیده تا pin_until)."""
+    try:
+        sv = json.load(open(prince_path, encoding="utf-8"))
+    except Exception:
+        return False
+    if sv.get("stale"):
+        return False
+    if age_hours(sv) <= window(sv):
+        return True
+    try:
+        until = datetime.datetime.fromisoformat(sv["pin_until"].replace("Z", "+00:00"))
+    except Exception:
+        return False
+    mh = re.search(r"ساعت\s*(\d+)", stamp.translate(FA))
+    ok = not sv.get("pin_hours") or (mh and int(mh.group(1)) % 24 in [int(h) % 24 for h in sv["pin_hours"]])
+    return datetime.datetime.now(datetime.timezone.utc) < until and bool(ok)
 if not os.path.exists(must):
     sys.exit(0)
 d = json.load(open(latest, encoding="utf-8"))
@@ -24,8 +47,12 @@ for it in m.get("items", []):
         if not mh or int(mh.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) not in hrs:
             continue
     where = (lambda x: x.get("title", "")) if it.get("in") == "title" else (lambda x: x.get("title", "") + " " + x.get("body", ""))
-    have = [x for x in items if re.search(it["key"], where(x), re.S)]   # key: واژه یا الگو (in: title = تنها در تیتر)
+    have = [x for x in items if re.search(it["key"], where(x), re.S)]
     pos = it.get("pos")                                       # جای خواسته‌شده (۰ = نخست)
+    if it.get("after_prince"):                                # تنها خبر تازه‌ی شهریار ایران (که سامانه نخست نگه داشته) بالاتر می‌ایستد
+        rest = [x for x in items if not have or x is not have[0]]
+        lead_prince = bool(rest) and bool(PRINCE.search(rest[0].get("title", ""))) and prince_active(d.get("stamp", ""))
+        pos = 1 if lead_prince else 0   # key: واژه یا الگو (in: title = تنها در تیتر)
     if have:
         x = have[0]
         if it.get("voice"):
