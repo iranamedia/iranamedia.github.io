@@ -176,12 +176,23 @@ US_IL = re.compile(r"آمریکا|اسرائیل|ایالات[\s\u200c]*متحد
 OTHER_WARS = re.compile(r"اوکراین|روسیه|غزه|سودان|جهانی[\s\u200c]*(?:اول|دوم)|هشت[\s\u200c]*ساله|عراق[\s\u200c]*و[\s\u200c]*ایران")
 
 
+SAID = re.compile(r"(?<![\w\u200c])(?:گفت|گفتند|گفته|گفته‌اند|می[\s\u200c]*گوید|می[\s\u200c]*گویند|اعلام|خواند|خواندند|نوشت|نوشتند|افزود|افزودند|"
+                  r"فرمودند|تأکید|تاکید|هشدار|توصیف|اظهار|ذکر|بیانیه|به[\s\u200c]*گفته|از[\s\u200c]*دید|به[\s\u200c]*باور|پیام)(?![\w\u200c])")
+
+
 def war_words(sentence):
-    """پیرامون آمریکا، اسرائیل و جمهوری اسلامی: «عملیات نظامی» یا «حملات» به جای «جنگ»."""
-    if not US_IL.search(sentence) or OTHER_WARS.search(sentence):
+    """پیرامون آمریکا، اسرائیل و جمهوری اسلامی: «عملیات نظامی» یا «حملات» به جای «جنگ».
+    اگر مقام، نهاد یا شهریار ایران خود «جنگ» (war) گفته، به گفته‌ی او همان «جنگ» می‌ماند:
+    درون «» یا جمله‌ای که سخن کسی را بازمی‌گوید (گفت، اعلام کرد، خواند، تیتر «گوینده: …») دست نمی‌خورد."""
+    if not US_IL.search(sentence) or OTHER_WARS.search(sentence) or ROYAL.search(sentence) or SAID.search(sentence):
         return sentence
-    sentence = re.sub(r"(?<![\w\u200c])جنگ[\u200c]?ها(?![\w\u200c])", "حملات", sentence)
-    return re.sub(r"(?<![\w\u200c])جنگ(?=[\u0650]?(?![\w\u200c]))", "عملیات نظامی", sentence)
+    if re.match(r"^[^:«»]{2,40}:\s", sentence.strip()):       # تیتر گفته: «ترامپ: …»
+        return sentence
+    parts = re.split(r"(«[^»]*»)", sentence)                 # درون گیومه گفته‌ی دیگران است
+    for i in range(0, len(parts), 2):
+        p = re.sub(r"(?<![\w\u200c])جنگ[\u200c]?ها(?![\w\u200c])", "حملات", parts[i])
+        parts[i] = re.sub(r"(?<![\w\u200c])جنگ(?=[\u0650]?(?![\w\u200c]))", "عملیات نظامی", p)
+    return "".join(parts)
 
 
 def fix(text):
